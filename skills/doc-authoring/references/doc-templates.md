@@ -455,6 +455,10 @@ cookies."]
 - Context is value-neutral (describe forces, not opinions).
 - Decision uses active voice ("We will...").
 - Consequences include BOTH positive and negative effects.
+- Do not manufacture closure. If every Negative consequence is followed by a
+  reassurance that cancels it, the ADR is hiding the trade-off, not recording it.
+  Leave the unresolved risks unresolved on the page. A real decision has costs the
+  team simply accepted; name them plainly and do not tie a bow on each one.
 - Never delete ADRs. Mark superseded ones and link to replacement.
 - Keep to 1-2 pages maximum.
 - Number sequentially. Never reuse numbers.

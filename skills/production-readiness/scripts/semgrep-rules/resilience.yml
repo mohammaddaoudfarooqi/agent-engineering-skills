@@ -1,0 +1,38 @@
+rules:
+  - id: fetch-without-timeout
+    languages: [typescript, javascript]
+    severity: WARNING
+    message: "fetch() called without an AbortSignal/timeout — outbound calls must have an explicit timeout"
+    pattern-either:
+      - pattern: fetch($URL)
+      - pattern: fetch($URL, { ... })
+    pattern-not-either:
+      - pattern: fetch($URL, { ..., signal: $S, ... })
+      - pattern: fetch($URL, { ..., signal: AbortSignal.timeout(...), ... })
+
+  - id: requests-without-timeout
+    languages: [python]
+    severity: WARNING
+    message: "requests.{get,post,put,delete} called without timeout= — outbound calls must have an explicit timeout"
+    pattern-either:
+      - pattern: requests.get($URL)
+      - pattern: requests.post($URL)
+      - pattern: requests.put($URL)
+      - pattern: requests.delete($URL)
+      - pattern: requests.request(...)
+    pattern-not-either:
+      - pattern: requests.get($URL, ..., timeout=$T, ...)
+      - pattern: requests.post($URL, ..., timeout=$T, ...)
+      - pattern: requests.put($URL, ..., timeout=$T, ...)
+      - pattern: requests.delete($URL, ..., timeout=$T, ...)
+      - pattern: requests.request(..., timeout=$T, ...)
+
+  - id: bare-except
+    languages: [python]
+    severity: WARNING
+    message: "Bare except: hides exceptions — log + re-raise or catch a specific class"
+    pattern: |
+      try:
+        ...
+      except:
+        ...

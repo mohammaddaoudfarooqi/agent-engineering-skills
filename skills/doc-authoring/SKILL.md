@@ -398,6 +398,13 @@ For each document:
    derived from actual code. Never fabricate examples.
 5. **Cross-reference**: Link to related docs. Never duplicate content
    that belongs in another document.
+6. **De-AI prose-heavy docs**: For the prose-heavy types (README narrative,
+   Explanation, architecture overviews, developer guides), the draft is
+   generated text and may carry AI tells: over-explaining its own point,
+   manufactured closure, generic phrasing. After drafting, run these through the
+   **text-humanizer** skill. Skip this for Reference docs, API docs, and
+   changelogs, where neutral, uniform, structured prose is correct and humanizing
+   would wrongly casualize it.
 
 ### Brownfield: Edit existing docs
 

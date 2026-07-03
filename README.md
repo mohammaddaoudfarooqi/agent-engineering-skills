@@ -1,7 +1,8 @@
 # agent-engineering-skills
 
 Engineering discipline for AI coding agents.
-Spec-driven development, CI/CD, and documentation as composable skills.
+Spec-driven development, CI/CD, production-readiness audits, and
+documentation as composable skills.
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![skills.sh](https://skills.sh/b/mohammaddaoudfarooqi/agent-engineering-skills)](https://skills.sh/mohammaddaoudfarooqi/agent-engineering-skills)
@@ -11,7 +12,7 @@ Spec-driven development, CI/CD, and documentation as composable skills.
 ## What this is
 
 A small, opinionated set of agent skills that cover the core engineering
-loop: **build → ship → document**. Each skill is built on the same
+loop: **spec → ship → audit → document**. Each skill is built on the same
 [Workflow Router Pattern](docs/workflow-router-pattern.md) — a router that
 classifies your request, then runs only the phases that workflow needs.
 
@@ -19,11 +20,13 @@ classifies your request, then runs only the phases that workflow needs.
 | --- | --- | --- |
 | [`spec-driven-tdd`](skills/spec-driven-tdd/) | Turns ambiguous requests into specs, derives tests from them, and runs strict red-green-refactor TDD. Handles greenfield, brownfield (with or without existing tests), refactors, and complex bug fixes. | Building a new module, adding a feature with unclear requirements, refactoring legacy code without tests, or fixing a bug where the root cause is non-obvious. |
 | [`github-actions`](skills/github-actions/) | Generates production-grade GitHub Actions workflows from repo analysis. Security-hardened (action pinning by SHA, OIDC, least-privilege), with caching and optimisation. Handles greenfield, brownfield, and audits. | Bootstrapping CI for a new project, hardening an existing pipeline against supply-chain risks, auditing workflows for security and efficiency, or migrating from another CI system. |
+| [`production-readiness`](skills/production-readiness/) | Runs an OSS-only readiness audit (Trivy, Semgrep, TruffleHog, OSV-Scanner, Checkov, and more), then synthesizes the results into one Markdown report with file:line findings and a Go/No-Go verdict. Detection is deterministic; the agent only triages and synthesizes. | Deciding whether a codebase is safe to ship, running a pre-release audit, or scanning for security, observability, and reliability gaps before going live. |
 | [`doc-authoring`](skills/doc-authoring/) | Generates accurate, maintainable documentation classified by [Diataxis](https://diataxis.fr) type (tutorial, how-to, reference, explanation). Handles greenfield, brownfield, audits, and identifying what documentation is missing. | Generating a README for a fresh repo, refreshing stale documentation, restructuring scattered docs into a Diataxis layout, or auditing what documentation a project is missing. |
+| [`text-humanizer`](skills/text-humanizer/) | Rewrites AI-generated prose so it reads as human-authored: cuts marketing language, uniform cadence, over-explaining, and false balance, while preserving technical accuracy and matching the document's register. | Polishing generated documentation, a README, a design doc, or a status report before it ships, or de-AI-ing any prose that must not read as machine-written. |
 
-These three skills compose. Spec the feature, ship it through CI, document
-it — and the agent keeps your tests, workflows, and docs in sync as the
-codebase evolves.
+The five skills compose. Spec the feature, ship it through CI, audit it for
+production, then document it — and `doc-authoring` hands its prose-heavy
+output to `text-humanizer` so what ships reads as if a person wrote it.
 
 ---
 
@@ -79,7 +82,7 @@ phase boundary.
 npx skills add mohammaddaoudfarooqi/agent-engineering-skills -g --all -y
 ```
 
-This installs all three skills globally for every supported agent —
+This installs all five skills globally for every supported agent —
 Claude Code, Cursor, Codex, Copilot, OpenCode, Cline, Gemini CLI,
 Windsurf, and 50+ more. Skills only activate when you launch the agent
 that reads them; nothing runs in the background.
@@ -176,9 +179,12 @@ Request + Repo state
 *Each skill picks the subset of workflows that fits its domain.*
 `spec-driven-tdd` uses Greenfield, Brownfield (×2), Refactor, and Bugfix.
 `github-actions` and `doc-authoring` use Greenfield, Brownfield, and
-Audit. The router collapses what would otherwise be four or five narrow
-skills into one with a single discoverable entry point. All workflows
-converge on a shared verification phase.
+Audit. `production-readiness` routes by audit scope (full, scoped, deep,
+cached), and `text-humanizer` routes by task mode (rewrite, edit-in-place,
+author, detect). The router collapses
+what would otherwise be several narrow skills into one with a single
+discoverable entry point. All workflows converge on a shared verification
+phase.
 
 Read the full pattern: [`docs/workflow-router-pattern.md`](docs/workflow-router-pattern.md).
 

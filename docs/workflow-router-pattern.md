@@ -75,7 +75,11 @@ Across the skills in this repo, the same workflow set keeps showing up:
 Not every skill uses all five. `spec-driven-tdd` uses Greenfield, Brownfield
 (with and without existing tests), Refactor, Bugfix. `doc-authoring` and
 `github-actions` use Greenfield, Brownfield, Audit. Pick the subset that
-matches the domain.
+matches the domain. Some skills route on an axis other than repo state:
+`production-readiness` is Audit-only but routes by scope (full, scoped, deep,
+cached), and `text-humanizer` routes by task mode (rewrite, edit-in-place,
+author, detect). The rule is the same — classify once, run only the phases
+that scope needs, converge on shared verification.
 
 ## How to apply it
 
@@ -123,6 +127,9 @@ When you build a skill with this pattern:
 - `skills/spec-driven-tdd/` — five workflows, deepest router.
 - `skills/doc-authoring/` — three workflows, Diataxis-typed outputs.
 - `skills/github-actions/` — three workflows, security-hardened outputs.
+- `skills/production-readiness/` — Audit-only, routes by scope; deterministic
+  OSS scanners with the agent triaging, not detecting.
+- `skills/text-humanizer/` — routes by task mode instead of repo state.
 
 Read the `SKILL.md` of each to see how the same pattern adapts to different
 domains.

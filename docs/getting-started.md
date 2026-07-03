@@ -60,10 +60,10 @@ What this does:
 
 - `-g` — install globally so the skills follow you across every project
   (instead of just this tutorial folder).
-- `--all` — install all three skills, for every supported agent.
+- `--all` — install all five skills, for every supported agent.
 - `-y` — skip every confirmation prompt for a clean one-shot install.
 
-You should see something like *"Found 3 skills"* followed by a summary
+You should see something like *"Found 5 skills"* followed by a summary
 of where each skill was installed. Each agent has its own location
 (`~/.claude/skills/` for Claude Code, `~/.cursor/skills/` for Cursor,
 and so on). The CLI symlinks one canonical copy into each location.

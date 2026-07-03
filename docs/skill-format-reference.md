@@ -215,11 +215,15 @@ file additions are patch changes.
 
 ## Examples
 
-The three skills in this repository conform to this specification:
+The five skills in this repository conform to this specification:
 
 - [`skills/spec-driven-tdd/`](../skills/spec-driven-tdd/) — five
   workflows, Clarify-Specify-Test Plan-TDD-Verify pipeline.
 - [`skills/github-actions/`](../skills/github-actions/) — three
   workflows, Discover-Plan-Write-Verify pipeline.
+- [`skills/production-readiness/`](../skills/production-readiness/) —
+  Audit-only, routes by scope, Detect-Bootstrap-Scan-Synthesize pipeline.
 - [`skills/doc-authoring/`](../skills/doc-authoring/) — six workflow
   variants, Analyze-Plan-Write-Verify pipeline.
+- [`skills/text-humanizer/`](../skills/text-humanizer/) — four task
+  modes, Classify-Detect-Rewrite-Audit-Verify pipeline.

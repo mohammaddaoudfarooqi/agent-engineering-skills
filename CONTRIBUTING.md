@@ -21,7 +21,7 @@ This repo is intentionally small. New skills earn inclusion by meeting
 all three criteria:
 
 1. **Distinct engineering domain.** It addresses a problem the existing
-   three skills don't already cover. "Better tests" doesn't qualify;
+   skills don't already cover. "Better tests" doesn't qualify;
    "performance profiling workflows" might.
 
 2. **Workflow Router pattern.** The skill must start with a router that

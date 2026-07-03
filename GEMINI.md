@@ -6,11 +6,11 @@ Context for Gemini CLI working in this repository.
 
 `agent-engineering-skills` is a small set of agent skills built on the
 [Workflow Router pattern](docs/workflow-router-pattern.md). It covers the
-core engineering loop: build → ship → document.
+core engineering loop: spec → ship → audit → document.
 
 ## Available skills
 
-The three skills live under `skills/`:
+The five skills live under `skills/`:
 
 - **`spec-driven-tdd`** — disciplined spec-driven TDD. Use when the user
   asks to add a feature, build a module, refactor with test preservation,
@@ -18,9 +18,16 @@ The three skills live under `skills/`:
 - **`github-actions`** — production-grade GitHub Actions workflow
   generation. Use when the user asks for CI/CD, workflow YAML, security
   hardening of pipelines, or migration from another CI system.
+- **`production-readiness`** — OSS-only production readiness audit. Use
+  when the user asks whether a codebase is safe to ship, wants a
+  pre-release audit, or a Go/No-Go report. Deterministic scanners detect;
+  the agent triages and synthesizes.
 - **`doc-authoring`** — Diataxis-classified documentation. Use when the
   user asks for a README, API reference, architecture docs, developer
   guide, or doc audit.
+- **`text-humanizer`** — de-AI prose rewriting. Use when the user asks to
+  humanize, naturalize, or polish generated text so it does not read as
+  machine-written. `doc-authoring` hands its prose-heavy output here.
 
 Each skill's `SKILL.md` contains a Workflow Router that classifies the
 request and runs the matching phase pipeline. Read the SKILL.md before

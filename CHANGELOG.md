@@ -6,6 +6,30 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **`production-readiness` skill** — OSS-only production readiness audit.
+  Orchestrates deterministic scanners (Trivy, Semgrep CE, TruffleHog,
+  Gitleaks, OSV-Scanner, Bandit, Checkov, kube-score, OpenSSF Scorecard,
+  and more) across a multi-language repo, then synthesizes results into a
+  single Markdown report with `file:line` findings, a "What's Good"
+  section, and a Go/No-Go verdict. Routes by audit scope (full, scoped,
+  deep, cached); detection is deterministic, the agent only triages and
+  synthesizes. Opt-in DAST/load/visual phases, caching keyed on `HEAD`.
+- **`text-humanizer` skill** — de-AI prose rewriting. Rewrites
+  AI-generated text as human-authored prose across 42 catalogued
+  patterns, preserving technical accuracy and matching document register.
+  Routes by task mode (rewrite, edit-in-place, author, detect-only).
+
+### Changed
+
+- `doc-authoring` now hands prose-heavy docs (README narrative,
+  Explanation, architecture, developer guides) to `text-humanizer`, and
+  its Diataxis/ADR references gained "manufactured closure" guidance.
+- Core engineering loop reframed from `build → ship → document` to
+  `spec → ship → audit → document` across the README and agent
+  instruction files.
+
 ## [0.2.0] - 2026-05-17
 
 ### Added

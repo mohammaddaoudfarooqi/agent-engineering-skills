@@ -216,6 +216,14 @@ seeking deeper understanding.
 - Do not let instructional content creep in
 - Do not treat explanation as optional or a luxury — it is critical
 - Do not scatter explanation fragments across other doc types
+- Do not over-determine. Explanation is the most AI-prone doc type because it is
+  prose. Do not state a point and then restate it as a takeaway, and do not
+  moralize ("this demonstrates the importance of", "the key takeaway is", "a
+  principle that applies broadly"). State the reasoning once and trust the reader.
+- Do not manufacture closure. When you discuss trade-offs, keep the genuine ones
+  open. A "we chose X" section where every downside is immediately mitigated, or
+  every alternative is dismissed cleanly, reads as machine-generated. Name the
+  risks that remain unresolved and the cases where the decision might be wrong.
 
 ### Voice
 
