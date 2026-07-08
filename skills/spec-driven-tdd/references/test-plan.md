@@ -134,29 +134,14 @@ Use a `CHAR` prefix to distinguish these from spec-derived tests:
 test_CHAR_[function/endpoint]_[scenario]_[observed_behavior]
 ```
 
-**Examples by language:**
+**Example (Python — other stacks follow the same `CHAR_` prefix, adapted
+to the language's test-naming idiom):**
 
 ```python
-# Python
 def test_CHAR_create_user_valid_data_returns_user_dict():
 def test_CHAR_create_user_duplicate_email_raises_value_error():
 def test_CHAR_get_users_empty_db_returns_empty_list():
 def test_CHAR_delete_user_nonexistent_returns_false():
-```
-
-```typescript
-// TypeScript
-describe('CHAR: UserService', () => {
-  it('CHAR_createUser_validData_returnsUserObject', () => { ... })
-  it('CHAR_createUser_duplicateEmail_throwsConflictError', () => { ... })
-  it('CHAR_getUsers_emptyDb_returnsEmptyArray', () => { ... })
-})
-```
-
-```go
-// Go
-func TestCHAR_CreateUser_ValidData_ReturnsUser(t *testing.T) { ... }
-func TestCHAR_CreateUser_DuplicateEmail_ReturnsError(t *testing.T) { ... }
 ```
 
 ### Characterization test structure
@@ -482,34 +467,12 @@ the change, not before.
 
 ## Test Tiers
 
-A non-trivial system needs **five tiers**, not the usual three. Each
-tier crosses a different boundary and catches a different class of
-defect. See [test-tiers.md](test-tiers.md) for per-stack examples.
-
-| Tier | Scope | Crosses real boundary? | Typical runtime | Catches |
-| --- | --- | --- | --- | --- |
-| **unit** | Single function / class / module | No | < 10ms each | Logic bugs, edge cases, branch coverage |
-| **integration** | Interaction between two or more in-process components | Sometimes (with fakes) | 10-500ms each | Wiring bugs, contract drift between modules |
-| **smoke / functional** | A complete user journey via the deployable artifact (uvicorn / docker compose / vite preview) over real HTTP/SSE/WS | **Yes — always** | seconds | Integration-shaped bugs the test pyramid misses: unawaited async, FE↔BE drift, dropped routes, HTTP-layer drift, missing seeding |
-| **quality_gate** | Static analysis — lint, types, security, license, complexity | n/a | seconds | Whole classes of bug at compile time |
-| **characterization** | Documents current behaviour of untested code before changing it | n/a | varies | Silent regressions during brownfield work |
-
-The smoke / functional tier is the addition that distinguishes this
-skill's test pyramid from the typical "unit + integration" model. **It
-is required**, not a nice-to-have, for any system with I/O or multiple
-components. Skipping it produces specs that pass every gate and ship
-systems that don't work end-to-end.
-
-### Smoke / functional tier — characteristics
-
-- Starts the deployable artifact via its real entrypoint
-  (`uvicorn`, `docker compose up`, `npm run preview`, `cargo run`, etc.)
-- Hits it over real transport (HTTP, SSE, WebSocket, multipart, gRPC)
-- Asserts user-visible outcomes — content of a returned report, text
-  in the rendered DOM, a downloaded file's contents — not internal
-  side effects
-- One per top-level user story is the floor; one per critical user
-  journey is the goal
+A non-trivial system needs **five tiers** (unit, integration, smoke /
+functional, quality_gate, characterization). For the tier definitions,
+the "what qualifies as a smoke test" criteria, and per-stack examples,
+see [test-tiers.md](test-tiers.md). The smoke / functional tier is
+**required**, not a nice-to-have, for any system with I/O or multiple
+components.
 
 ### Priority order
 
@@ -529,8 +492,9 @@ systems that don't work end-to-end.
 
 ## Outcome-vs-side-effect rule
 
-Every requirement's primary acceptance test must assert the **outcome
-stated in the requirement**, not a proxy side effect.
+The rule (each behavioural requirement's primary acceptance test must
+assert the stated outcome, not a proxy side effect) is defined in
+SKILL.md Phase 4. The examples below expand it for common cases.
 
 | Requirement | ❌ Side-effect proxy | ✅ Outcome assertion |
 | --- | --- | --- |
@@ -539,59 +503,18 @@ stated in the requirement**, not a proxy side effect.
 | "Pipeline emits a `session_end` event with the final report id" | `session.status == 'created'` | SSE consumer receives `event: session_end` and the id resolves to a real document |
 | "GET /prompts returns N stages" | `app.startup completed` | `len(response.json()['stages']) == N` |
 
-Side-effect proxies are valuable as supplementary checks. They are
-not sufficient as the primary acceptance for a behavioural REQ. If
-the REQ says *"the system produces X"*, at least one test must
-observe X.
-
 ## Mock realism contract (per fake)
 
-When a test plan introduces a fake to stand in for an external
-dependency, it must also introduce a contract test asserting the fake
-matches the real dependency for the methods used.
-
-For each fake (`mongomock`, `FakeLLM`, `moto`, in-memory queue, fake
-filesystem, etc.), produce one test that:
-
-1. Calls each method actually used by the system on the fake.
-2. Calls the same methods on the real dependency
-   (testcontainers / sandbox / recorded cassette).
-3. Asserts observable behaviour matches: return shape, async-ness,
-   error taxonomy, edge cases relevant to the methods used.
-
-If the contract test diverges, either fix the fake (preferred), wrap
-the real dependency in your own thin adapter, or stop using the fake.
-This is the structural fix for the unawaited-coroutine class of bug,
-where the fake returns a value and the real returns a coroutine.
-
-See [mock-parity.md](mock-parity.md) for stack-specific patterns.
+See [mock-parity.md](mock-parity.md) — the canonical home for the
+mock-parity contract (one contract test per fake, asserting the fake
+matches the real dependency for the methods used) and its stack-specific
+patterns.
 
 ## Test isolation contract (state-mutating tests)
 
-Tests that mutate persistent state — database rows, files on disk,
-environment variables, service registries, prompt versions, feature
-flags, message queues — must:
-
-- **Declare what they mutate** in test metadata (a marker, a fixture
-  name, a docstring, a tag — match your stack's idiom).
-- **Own teardown / rollback** so the next test sees a clean state.
-- **Never target production stages or production registries** even if
-  convenient.
-
-Pytest example:
-```python
-@pytest.mark.mutates_state(["prompts.compose_report"])
-def test_promote_prompt_to_current(prompt_isolation_fixture):
-    ...
-```
-
-Generalise to your stack: Jest can use `beforeEach` / `afterEach` and
-custom matchers; Go can use `t.Cleanup`; ExUnit can use `on_exit`.
-
-This prevents the failure mode where one test pollutes shared state
-and the next test reads the polluted state as ground truth — the
-"junk draft promoted to current; next live LLM run uses garbage" class
-of failure.
+The test-isolation contract (state-mutating tests must declare what they
+mutate, own teardown, and never target production registries) is defined
+in SKILL.md Phase 4.
 
 ## Quality-gate examples by language
 

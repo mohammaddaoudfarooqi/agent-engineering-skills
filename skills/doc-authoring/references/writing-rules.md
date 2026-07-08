@@ -169,22 +169,15 @@ fixed constraints, not suggestions.
 
 ## Quality Checklist
 
-Apply this checklist to every document before considering it complete.
-
-### Accuracy
-
-- [ ] Every factual claim verified against source code
-- [ ] Every command tested or verified against the codebase
-- [ ] Every code example derived from actual code
-- [ ] Version numbers match current manifest files
-- [ ] Environment variable names match what the code reads
-- [ ] File paths reference files that exist
+Apply this checklist to every document before considering it complete. It covers
+the writing-specific clarity and structure dimensions. For accuracy,
+completeness, and no-duplication/dead-link checks, use the Phase 4 verification
+checklist in `SKILL.md` — this list does not repeat them.
 
 ### Clarity
 
 - [ ] Each sentence conveys one idea
 - [ ] No jargon without definition on first use
-- [ ] Same term used for the same concept throughout
 - [ ] No ambiguous pronouns ("it", "this", "that" without clear antecedent)
 - [ ] Instructions use imperative voice
 
@@ -196,17 +189,9 @@ Apply this checklist to every document before considering it complete.
 - [ ] Related information grouped together
 - [ ] Prerequisite information comes before the steps that need it
 
-### Completeness
+### Writing-specific maintenance
 
-- [ ] All public interfaces documented (for reference docs)
-- [ ] All configuration options documented
 - [ ] Error cases covered (not just the happy path)
-- [ ] Links to related docs included
-
-### Maintenance
-
-- [ ] No duplicated content (link instead)
-- [ ] No dead links
 - [ ] Content is version-independent where possible (or version is stated)
 - [ ] No TODO/TBD/FIXME placeholders remain
 

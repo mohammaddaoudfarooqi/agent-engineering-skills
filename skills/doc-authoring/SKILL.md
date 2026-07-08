@@ -3,26 +3,20 @@ name: doc-authoring
 description: >
   Documentation authoring for AI coding agents. Analyzes a repo and
   generates docs classified by Diataxis type (tutorial, how-to,
-  reference, explanation), kept synchronized with the code.
-  Handles greenfield (no docs exist), brownfield (refresh, enhance,
-  rewrite), and doc audits with workflow-specific guidance.
+  reference, explanation), kept synchronized with the code. Handles
+  greenfield, brownfield (refresh, enhance, rewrite), and doc audits.
   Use when the user requests project documentation: a README, API
   reference, architecture doc, developer guide, contributing guide,
-  changelog, ADR, onboarding doc, or any technical writing tied to a
-  codebase. Also use when existing docs need an audit, refresh, or
-  restructure.
+  changelog, ADR, or onboarding doc, or when existing docs need an
+  audit, refresh, or restructure.
   Triggers on phrases like "write a README", "document this project",
-  "API reference", "architecture doc", "developer guide", "tutorial",
-  "how-to", "audit our docs", "what docs are missing", "refresh the
-  docs", "Diataxis", "write a CHANGELOG", "onboarding doc", or "ADR".
-  Triggers when creating or editing `README.md`, `CONTRIBUTING.md`,
-  `CHANGELOG.md`, files under `docs/`, `mkdocs.yml`, Docusaurus or
-  Sphinx config, or any markdown paired with code. Also triggers when
-  a public API, CLI flag, config option, or env var changes and the
-  user wants docs kept in sync.
-  Do NOT use for standalone prose, marketing copy, blog posts, design
-  documents or RFCs unrelated to a codebase, or documents whose source
-  of truth is not source code.
+  "API reference", "developer guide", "audit our docs", or "Diataxis",
+  and when creating or editing `README.md`, `CONTRIBUTING.md`,
+  `CHANGELOG.md`, files under `docs/`, or doc tooling config
+  (`mkdocs.yml`, Docusaurus, Sphinx). Also triggers when a public API,
+  CLI flag, or config option changes and docs must stay in sync.
+  Do NOT use for standalone prose, marketing copy, blog posts, or
+  design documents unrelated to a codebase.
 ---
 
 # Documentation Authoring
@@ -96,43 +90,19 @@ for the full analysis method.
 
 ### What to discover
 
-1. **Language and runtime**: Identify from manifest files (package.json, pyproject.toml, go.mod, etc.)
-2. **Framework and libraries**: Scan dependencies for framework signatures
-3. **Architecture**: Directory layout, monorepo indicators, service boundaries
-4. **Entry points**: main() functions, CLI interfaces, HTTP servers, scripts
-5. **Public interfaces**: Exported functions, API endpoints, CLI commands
-6. **Configuration**: Environment variables, config files, feature flags
-7. **Data models**: ORM definitions, schemas, migrations
-8. **Tests and CI**: Test frameworks, CI/CD config, build commands
-9. **Existing documentation**: README, docs/ folder, inline docstrings, CLAUDE.md, wiki references
-10. **Dependencies**: External services, databases, APIs consumed
-
-### How to explore
-
-- Read README.md and CLAUDE.md first (if they exist)
-- Read manifest files (package.json, pyproject.toml, go.mod, Cargo.toml, etc.)
-- Scan directory structure to identify modules and services
-- Read 2-3 key source files to absorb patterns and conventions
-- Check for existing doc infrastructure (Sphinx conf, JSDoc config, OpenAPI specs)
-- Look for CI config that builds or tests documentation
+At a high level, capture: the language/framework/architecture, the public
+surface (entry points, exported functions, API endpoints, CLI commands),
+configuration and data models, test/CI setup, and any existing docs and doc
+infrastructure. The full 10-item discovery list, per-item detection commands,
+and exploration order are in
+[references/repo-analysis.md](references/repo-analysis.md).
 
 ### Output: Repository Profile
 
-Produce a mental model (do not write a file unless requested):
-
-```
-Language: [language and version]
-Framework: [framework and version]
-Architecture: [monolith, microservices, library, CLI tool, etc.]
-Entry points: [main files, CLI commands, HTTP servers]
-Public API surface: [exported functions, endpoints, commands]
-Config: [env vars, config files]
-Test setup: [framework, runner command, coverage]
-Existing docs: [what exists, what's missing, what's stale]
-Doc infrastructure: [generators, linters, CI checks]
-```
-
-This profile informs every subsequent phase.
+Produce a mental model (do not write a file unless requested) using the
+Repository Profile template in
+[references/repo-analysis.md](references/repo-analysis.md) (Step 10). This
+profile informs every subsequent phase.
 
 ---
 
@@ -206,6 +176,10 @@ the existing docs is more valuable than adherence to an ideal standard.
 
 ## Phase 2: Plan Documentation
 
+**Always present the resulting plan to the user for approval before writing.**
+This applies to every planning path below (greenfield, refresh, enhancement,
+audit, rewrite, version update).
+
 ### Greenfield planning
 
 Derive a full documentation plan from the repository analysis.
@@ -222,8 +196,9 @@ Every document must be classified as exactly ONE of four types. See
 | **Reference** | Technical description for lookup | Working | "Returns x. Accepts y." |
 | **Explanation** | Context, reasoning, background | Studying | "The reason for x is..." |
 
-**Critical rule: Never mix types.** A tutorial must not explain. A reference
-must not instruct. A how-to must not teach. Link between types instead.
+**Critical rule: Never mix types.** Link between types instead. The full do/don't
+rules and type boundaries are in
+[references/diataxis-guide.md](references/diataxis-guide.md).
 
 #### Documentation plan algorithm
 
@@ -254,14 +229,9 @@ must not instruct. A how-to must not teach. Link between types instead.
 
 ```
 Documentation Plan
-- README.md (hybrid) — CREATE
-- docs/getting-started.md (tutorial) — CREATE
-- docs/architecture.md (explanation) — CREATE
-- docs/api-reference.md (reference) — CREATE
-- CONTRIBUTING.md (how-to) — CREATE
+- <path> (<diataxis type>) — CREATE
+- ... one line per planned doc
 ```
-
-Present the plan to the user for approval before writing.
 
 ### Brownfield planning
 
@@ -270,18 +240,10 @@ what changes.
 
 #### Doc Refresh: Drift detection
 
-Compare each existing doc against current code to identify drift. See
-[references/drift-detection.md](references/drift-detection.md) for the full method.
-
-For each existing doc, produce a drift report:
-
-```
-Drift Report: [file path]
-  STALE:    [fact in doc] → [current fact in code]
-  MISSING:  [interface/feature not documented]
-  DEAD:     [documented item that no longer exists]
-  ACCURATE: [sections that are still correct]
-```
+Compare each existing doc against current code to identify drift, then produce
+a per-doc drift report (STALE / MISSING / DEAD / ACCURATE, with a severity
+summary). The full method and the drift report format are in
+[references/drift-detection.md](references/drift-detection.md).
 
 #### Doc Enhancement: Delta plan
 
@@ -294,9 +256,8 @@ When adding documentation for new features/modules:
 
 ```
 Documentation Delta Plan
-- README.md (hybrid) — MODIFY: add new feature to Features section, update Quick Start
-- docs/api-reference.md (reference) — MODIFY: add POST /widgets endpoint
-- docs/widget-guide.md (how-to) — CREATE: new guide for widget feature
+- <path> (<type>) — MODIFY: <only what changes>
+- <path> (<type>) — CREATE: <new doc for new feature>
 ```
 
 #### Doc Audit: Restructure plan
@@ -307,18 +268,11 @@ When docs exist but quality is poor:
 2. Propose fixes grouped by severity (Critical → High → Medium → Low)
 3. For each doc, specify: KEEP (as-is), EDIT (fix specific issues),
    REWRITE (replace with new version), or DELETE (remove dead doc)
-4. Present to user for approval — let them decide scope
 
 ```
 Audit Findings & Plan
-  README.md:
-    - [Critical] Install command references removed package → EDIT: fix command
-    - [High] Missing API section → EDIT: add section
-    - [Low] Mixed tutorial and reference content → EDIT: extract tutorial to separate doc
-  docs/old-guide.md:
-    - [Critical] Entire doc references removed feature → DELETE
-  docs/api.md:
-    - [Medium] 3 endpoints undocumented → EDIT: add missing endpoints
+  <path>:
+    - [<severity>] <issue> → <KEEP | EDIT | REWRITE | DELETE>: <action>
 ```
 
 #### Targeted Rewrite: Single-doc plan
@@ -332,15 +286,12 @@ When the user asks to rewrite a specific existing doc:
 5. Present the plan: "I will keep X, replace Y, add Z"
 
 ```
-Rewrite Plan: README.md
-  PRESERVE: Project description, design rationale in Architecture section
-  REPLACE:  Install commands (outdated), Quick Start (broken example),
-            Features list (missing 3 features)
-  ADD:      Configuration section, link to new API docs
-  REMOVE:   FAQ section (answers belong in specific docs)
+Rewrite Plan: <path>
+  PRESERVE: <domain knowledge, rationale, custom sections>
+  REPLACE:  <stale facts, broken examples, wrong structure>
+  ADD:      <missing content>
+  REMOVE:   <content that belongs elsewhere>
 ```
-
-**Get user approval before rewriting.**
 
 #### Version Update: Migration plan
 
@@ -352,18 +303,12 @@ When documentation needs updating for a version bump:
    behavioral changes, deprecation notices
 
 ```
-Version Update Plan: v1 → v2
-  Version references: README.md (3), docs/install.md (2), docs/api.md (header)
-  Breaking changes:
-    - POST /users now requires `email` field → docs/api-reference.md
-    - Config key `db_host` renamed to `database_url` → docs/deployment.md, README.md
-  Deprecations:
-    - GET /users/search deprecated in favor of query params on GET /users → docs/api-reference.md
-  New features:
-    - Batch API endpoints → docs/api-reference.md (add section)
+Version Update Plan: v<OLD> → v<NEW>
+  Version references: <files + counts>
+  Breaking changes: <change → affected docs>
+  Deprecations:     <feature → affected docs>
+  New features:     <feature → affected docs>
 ```
-
-Present the plan to the user for approval before writing.
 
 ---
 
@@ -462,20 +407,9 @@ When rewriting a specific doc (user explicitly requested):
 ### Shared: README generation
 
 The README is special — it's a hybrid document that serves as the project's
-front door. It must include:
-
-- **Title + one-line description** (what is this, what problem does it solve)
-- **Badges** (optional: build status, coverage, version)
-- **Installation** (copy-paste commands, minimal steps)
-- **Quick start** (runnable example with sample output)
-- **Key features** (bullet list of capabilities)
-- **Usage examples** (code blocks with real commands/code)
-- **Architecture overview** (brief summary or link to architecture doc)
-- **Development** (how to build/test, or link to developer guide)
-- **Contributing** (link to CONTRIBUTING.md)
-- **License**
-
-See the README template in [references/doc-templates.md](references/doc-templates.md).
+front door. Use the README template and its required-sections list in
+[references/doc-templates.md](references/doc-templates.md); omit sections that
+don't apply to the project.
 
 **Brownfield README**: When editing an existing README, preserve its custom
 sections (badges, custom headings, project-specific content). Update only the
@@ -515,14 +449,8 @@ Record key design decisions as Architecture Decision Records (ADRs).
 
 ### Shared: Changelog generation
 
-Follow the Keep a Changelog standard:
-
-- Name the file `CHANGELOG.md`
-- Maintain an "Unreleased" section at the top
-- Use reverse chronological order
-- Group changes under: Added, Changed, Deprecated, Removed, Fixed, Security
-- Use ISO 8601 dates (YYYY-MM-DD)
-- Never use raw git log as a changelog
+Follow the Keep a Changelog standard. Use the changelog template and its rules
+in [references/doc-templates.md](references/doc-templates.md).
 
 **Brownfield changelog**: Append to existing changelog. Never rewrite history.
 Add new entries at the top under Unreleased or a new version heading.

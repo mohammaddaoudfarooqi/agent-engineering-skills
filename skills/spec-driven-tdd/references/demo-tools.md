@@ -80,14 +80,9 @@ exploratory demo, not for the regression suite.
 
 ### Playwright (full)
 
-```typescript
-test("user creates a session and sees the report", async ({ page }) => {
-  await page.goto("http://127.0.0.1:5173/");
-  await page.getByRole("textbox", { name: "Topic" }).fill("atlas");
-  await page.getByRole("button", { name: "Generate" }).click();
-  await expect(page.getByTestId("report")).toContainText("atlas");
-});
-```
+For a regression-suite Playwright spec (as opposed to the exploratory
+`playwright-cli` demo above), see the frontend smoke-test example in
+[test-tiers.md](test-tiers.md#frontend--react--vue--svelte-spa).
 
 ### Cypress / WebdriverIO
 
@@ -159,24 +154,11 @@ $ ls output/
 
 ### k6
 
-```javascript
-// load/sessions_p95.js
-import http from "k6/http";
-import { check } from "k6";
-
-export const options = {
-  vus: 50,
-  duration: "30s",
-  thresholds: { "http_req_duration{p(95)}": ["<500"] },
-};
-
-export default function () {
-  const r = http.post("http://127.0.0.1:8000/api/sessions", JSON.stringify({ topic: "atlas" }), {
-    headers: { "Content-Type": "application/json" },
-  });
-  check(r, { "status 201": (r) => r.status === 201 });
-}
-```
+Write a small script (`load/sessions_p95.js`) that POSTs to the endpoint
+under test, then run `k6 run load/sessions_p95.js`. Encode the
+performance requirement as a threshold in `export const options` (e.g.
+`vus: 50`, `duration: "30s"`, `thresholds: { "http_req_duration{p(95)}": ["<500"] }`)
+so the run exits non-zero when the p95 target is missed.
 
 ### wrk / hey
 
@@ -208,37 +190,16 @@ $ psql -h localhost -d app -c "SELECT id, status FROM sessions WHERE id = '01J9X
 ## What goes into `tasks.md`
 
 Per task, paste **enough** to convince a reviewer the new behaviour
-works:
-
-```markdown
-- **Demo:**
-  ```
-  $ curl -sS -X POST http://127.0.0.1:8000/api/sessions -d '{"topic":"atlas"}'
-  {"id":"01J9X7","status":"created"}
-
-  $ curl -sS http://127.0.0.1:8000/api/sessions/01J9X7
-  {"status":"complete","report":{"content":"Atlas is..."}}
-  ```
-  Screenshot of the rendered SessionDetailPage showing the report:
-  `docs/demos/T-23.png`
-```
+works: a couple of command lines and their output (using the tools
+above), plus a screenshot path for UI work, e.g.
+`docs/demos/T-23.png`. See SKILL.md Phase 5 for the `- **Demo:**` block
+format that goes under each task in `tasks.md`.
 
 If a task is genuinely pure code (a private utility function, an
-internal type), the demo block can read:
-
-```markdown
-- **Demo:** No demo applicable; this task ships internal pure code with
-  no user-visible surface. Tests cover the full function surface.
-```
-
-That note is itself the discipline — it forces you to confirm there
-genuinely is no user-visible behaviour to observe, rather than skipping
-the demo by default.
-
-## When to skip the demo
-
-The Demo gate is required. The only legitimate skip is the explicit
-"no demo applicable" note above. If you find yourself wanting to skip
-it for any other reason (slow start-up, missing test data, "I'll
-demo later"), the right move is to fix the underlying problem — not
-suppress the gate.
+internal type), the demo block reads `No demo applicable; …` — that
+note is itself the discipline. It forces you to confirm there genuinely
+is no user-visible behaviour to observe, rather than skipping the demo
+by default. The "no demo applicable" note is the only legitimate skip;
+if you want to skip for any other reason (slow start-up, missing test
+data, "I'll demo later"), fix the underlying problem instead of
+suppressing the gate.

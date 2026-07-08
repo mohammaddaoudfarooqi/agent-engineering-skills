@@ -664,23 +664,11 @@ When you see these, lean toward leaving the prose alone:
 
 ### Why structure matters more than vocabulary
 
-There is a useful idea behind how readers (and automated tools) sense "AI-ness": it
-shows up in structure, not just word choice. Two properties capture most of it.
-
-- **Predictability.** When every next word is the obvious one, prose flattens.
-  Concrete, specific word choices break the monotony because they are not the
-  default completion.
-- **Even rhythm.** Uniform sentence length is the clearest structural tell. See
-  pattern 34.
-
-The practical takeaway is about craft, not evasion: swapping individual words does
-little on its own. What changes how text reads are the structural edits (patterns
-34, 35, and 39-42) and real specifics (the recurring "After" move throughout this
-catalog). That is the same thing a careful human editor does. The aim is good
-writing, not a score.
-
-There is also a durability argument (the evidence is in the Discourse Patterns
-group intro). Surface tells decay fast: newer models already use fewer em dashes and
-less obvious vocabulary, and a single editing pass strips most of what is left. The
-discourse patterns (39-42) do not wash out that way, because changing them means
+"AI-ness" shows up in structure, not just word choice, through two properties:
+**predictability** (when every next word is the obvious one, prose flattens) and
+**even rhythm** (uniform sentence length, pattern 34). Swapping individual words does
+little; the structural edits (patterns 34, 35, 39-42) and real specifics are what
+change how text reads. Surface tells also decay fast under newer models and one
+editing pass, while the discourse patterns do not, because changing them means
 changing what the document argues, names, and resolves. Spend the effort there.
+(SKILL.md Phase 3 applies this in the two-pass, surface-then-discourse scan.)

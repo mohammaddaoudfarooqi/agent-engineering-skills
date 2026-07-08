@@ -3,26 +3,20 @@ name: github-actions
 description: >
   GitHub Actions workflow authoring for AI coding agents. Analyzes a
   repo's project type, language, and deployment targets, then generates
-  production-grade CI/CD workflows with security hardening, caching,
-  and optimization.
-  Handles greenfield (no workflows exist), brownfield (modify, optimize,
-  secure existing), and audits with workflow-specific guidance.
+  production-grade CI/CD workflows with security hardening, caching, and
+  optimization. Handles greenfield, brownfield, and audits.
   Use when the user requests GitHub Actions workflows: CI pipelines, CD
-  deployments, release automation, scheduled jobs, or any
-  `.github/workflows/` YAML authoring. Also use when existing workflows
-  need auditing, optimizing, or hardening.
-  Triggers on phrases like "set up CI", "add CI/CD", "GitHub Actions
-  workflow", "release automation", "deploy on tag", "publish to
-  npm/PyPI", "cron workflow", "matrix build", "harden this pipeline",
-  "pin actions to SHA", "OIDC", "least privilege", "supply-chain",
-  "audit my workflows", or "cache dependencies". Triggers when creating
-  or editing files under `.github/workflows/`, `action.yml` /
-  `action.yaml` (composite or Docker actions), or
-  `.github/dependabot.yml`. Triggers when migrating from GitLab CI,
-  CircleCI, Travis, Jenkins, Drone, or Buildkite to GitHub Actions.
+  deployments, release automation, or scheduled jobs, or when existing
+  workflows need auditing, optimizing, or hardening.
+  Triggers on phrases like "set up CI", "add CI/CD", "deploy on tag",
+  "publish to npm/PyPI", "harden this pipeline", "pin actions to SHA",
+  "OIDC", or "audit my workflows", and when creating or editing files
+  under `.github/workflows/`, `action.yml`/`action.yaml`, or
+  `.github/dependabot.yml`. Also triggers when migrating from GitLab CI,
+  CircleCI, Travis, Jenkins, or Drone to GitHub Actions.
   Do NOT use for non-GitHub CI systems unless migrating TO GitHub
-  Actions. Do NOT use for general bash scripting, Makefiles, or
-  local-only build configuration.
+  Actions, or for general bash scripting, Makefiles, or local build
+  config.
 ---
 
 # GitHub Actions Workflow Authoring
@@ -95,74 +89,32 @@ picture of the project. See
 [references/repo-discovery.md](references/repo-discovery.md) for the full
 discovery method.
 
-### What to discover
+### What to detect
 
-1. **Language and ecosystem**: Identify from manifest files (package.json,
-   pyproject.toml, go.mod, Cargo.toml, pom.xml, build.gradle, etc.)
-2. **Package manager**: npm/yarn/pnpm, pip/poetry/uv, go mod, cargo, maven/gradle
-3. **Framework**: Detect from dependencies and config files (Next.js, Django,
-   Spring Boot, Rails, etc.)
-4. **Build system**: Webpack, Vite, Turborepo, Nx, Gradle, Maven, Make, etc.
-5. **Test setup**: Test framework, runner command, test config files
-6. **Lint/format tools**: ESLint, Prettier, Ruff, Black, golangci-lint, etc.
-7. **Containerization**: Dockerfile presence, docker-compose, Kubernetes manifests
-8. **Infrastructure as Code**: Terraform, Pulumi, CloudFormation, CDK
-9. **Monorepo signals**: Multiple package.json files, workspace configs,
-   Nx/Turborepo/Lerna config
-10. **Deployment targets**: Cloud provider configs, serverless.yml, Kubernetes,
-    Vercel/Netlify config
-11. **Existing workflows**: Current .github/workflows/*.yml files
-12. **Branch strategy**: Default branch (main/master), protected branches,
-    release branch patterns
-13. **Release patterns**: Tags, GitHub Releases, changelogs, version files
+Read README.md/CLAUDE.md and manifest files first, then work through the
+deterministic 12-step detection sequence in
+[references/repo-discovery.md](references/repo-discovery.md) (with its
+file→tool lookup tables) to establish:
 
-### How to explore
-
-- Read README.md and CLAUDE.md first (if they exist)
-- Read manifest files (package.json, pyproject.toml, go.mod, etc.)
-- Scan `.github/` directory for existing workflows, actions, dependabot config
-- Check for Dockerfiles, docker-compose files, Kubernetes manifests
-- Look for IaC files (*.tf, serverless.yml, template.yaml)
-- Check for monorepo indicators (workspaces, nx.json, turbo.json, lerna.json)
-- Read 2-3 key source files to understand project patterns
-- Check existing CI config from other systems (.circleci/, Jenkinsfile,
-  .gitlab-ci.yml, .travis.yml)
-
-### Repository discovery algorithm
-
-Follow the deterministic detection sequence in
-[references/repo-discovery.md](references/repo-discovery.md):
-
-```
-1. Scan root for manifest files -> identify language(s)
-2. Read manifest -> identify package manager, deps, scripts
-3. Check for test/lint config files -> identify quality tools
-4. Check for Dockerfile -> plan container build
-5. Check for IaC files -> plan infrastructure pipeline
-6. Check for monorepo config -> plan multi-package strategy
-7. Check for deployment config -> plan CD pipeline
-8. Check for existing CI -> plan migration or enhancement
-```
+1. **Language and ecosystem** and **package manager** (from manifests and
+   lockfiles: package.json, pyproject.toml, go.mod, Cargo.toml, pom.xml, etc.)
+2. **Framework** (Next.js, Django, Spring Boot, Rails, …)
+3. **Build system** (Webpack, Vite, Turborepo, Nx, Gradle, Maven, Make, …)
+4. **Test setup** and **lint/format tools** (framework, runner command, config)
+5. **Containerization** (Dockerfile, docker-compose, Kubernetes manifests)
+6. **Infrastructure as Code** (Terraform, Pulumi, CloudFormation, CDK)
+7. **Monorepo signals** (workspace configs, Nx/Turborepo/Lerna)
+8. **Deployment targets** (cloud/serverless/Vercel/Netlify/Kubernetes config)
+9. **Existing CI** (`.github/workflows/*.yml`, plus other systems: `.circleci/`,
+   Jenkinsfile, `.gitlab-ci.yml`, `.travis.yml`)
+10. **Branch and release strategy** (default branch, protected/release
+    branches, tags, GitHub Releases, changelogs, version files)
 
 ### Output: Repository Profile
 
-Produce a mental model (do not write a file unless requested):
-
-```
-Languages: [detected languages and versions]
-Package managers: [npm/yarn/pnpm, pip/poetry/uv, etc.]
-Framework: [framework and version]
-Build tool: [build system]
-Test framework: [test runner and command]
-Lint/format: [tools and commands]
-Container: [Dockerfile location, registry target]
-IaC: [Terraform/Pulumi/etc. and directory]
-Monorepo: [yes/no, tool, packages]
-Deploy target: [cloud provider, platform, method]
-Existing CI: [workflow files and their purpose]
-Branch strategy: [default branch, release pattern]
-```
-
+Compile the detected attributes into a mental model (do not write a file
+unless requested) using the Composite Profile format in
+[references/repo-discovery.md](references/repo-discovery.md#composite-profile).
 This profile drives every subsequent phase.
 
 ---
@@ -504,101 +456,46 @@ When rewriting a specific workflow (user explicitly requested):
 
 ### Shared: Workflow structure conventions
 
-Every workflow file must follow this structure:
-
-```yaml
-# .github/workflows/<name>.yml
-name: <Descriptive Name>
-
-on:
-  # Triggers section — always explicit, never use defaults
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-# Workflow-level permissions — least privilege
-permissions:
-  contents: read
-
-# Concurrency — prevent queue buildup
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true  # Set to false for deploy/release/IaC workflows
-
-jobs:
-  <job-name>:
-    name: <Human-Readable Job Name>
-    runs-on: ubuntu-latest
-    # Job-level permissions if different from workflow
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@<full-sha>  # Always pinned
-      # ... remaining steps
-```
+Every workflow file follows the same skeleton: explicit `name`, explicit
+`on:` triggers (never defaults), a least-privilege `permissions:` block, a
+`concurrency:` group (`cancel-in-progress: true`, except deploy/release/IaC
+workflows — see [references/pipeline-patterns.md](references/pipeline-patterns.md)),
+then `jobs:` whose first step is a SHA-pinned `actions/checkout`. The CI
+templates in [references/workflow-templates.md](references/workflow-templates.md)
+share this exact header (factored into its "Shared CI header" section); start
+from a template rather than reconstructing the skeleton by hand.
 
 ### Shared: Action version pinning
 
-**Always pin actions to full commit SHA.** Never use tags or branches in
-production workflows.
-
-```yaml
-# WRONG — tag can be moved to point at malicious code
-uses: actions/checkout@v4
-
-# CORRECT — immutable SHA reference
-uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
-```
-
-Include the tag version as an inline comment for readability.
-
-See [references/security-hardening.md](references/security-hardening.md)
-for the full SHA pinning guide and current action SHAs.
+**Always pin actions to full commit SHA** (with the version tag as an inline
+comment); never use tags or branches. See
+[references/security-hardening.md](references/security-hardening.md#action-pinning)
+for the rule, rationale, and how to find SHAs.
 
 ### Shared: Caching strategy
 
-For each language ecosystem, use the appropriate caching approach:
+**Prefer setup-action caching over raw `actions/cache` where available** —
+setup actions handle cache paths and keys automatically from the lockfile:
 
-| Ecosystem | Cache Method | Cache Key |
-|-----------|-------------|-----------|
-| Node.js | `actions/setup-node` with `cache: 'npm'` | Lockfile hash (automatic) |
-| Python | `actions/setup-python` with `cache: 'pip'` | requirements.txt hash (automatic) |
-| Go | `actions/setup-go` with `cache: true` | go.sum hash (automatic) |
-| Rust | `Swatinem/rust-cache` | Cargo.lock + rustc version (automatic) |
-| Java/Gradle | `actions/setup-java` with `cache: 'gradle'` | Gradle files hash (automatic) |
-| Java/Maven | `actions/setup-java` with `cache: 'maven'` | pom.xml hash (automatic) |
-| .NET | `actions/setup-dotnet` (NuGet cache via `actions/cache`) | `packages.lock.json` hash |
-| Ruby | `ruby/setup-ruby` with `bundler-cache: true` | Gemfile.lock hash (automatic) |
-| Generic | `actions/cache` | Custom key based on lockfile hash |
+| Ecosystem | Cache Method |
+|-----------|-------------|
+| Node.js | `actions/setup-node` with `cache: 'npm'` (or `pnpm`/`yarn`) |
+| Python | `actions/setup-python` with `cache: 'pip'` (or `pipenv`/`poetry`) |
+| Go | `actions/setup-go` (cache on by default) |
+| Rust | `Swatinem/rust-cache` (Cargo.lock + rustc version) |
+| Java | `actions/setup-java` with `cache: 'gradle'` or `'maven'` |
+| Ruby | `ruby/setup-ruby` with `bundler-cache: true` |
+| Generic | `actions/cache` with a custom lockfile-hash key |
 
-**Prefer setup action caching over raw `actions/cache` where available.**
-Setup actions handle cache paths and keys automatically.
+See [references/pipeline-patterns.md](references/pipeline-patterns.md#caching-strategies)
+for cache-key design, Docker layer caching, and the .NET NuGet approach.
 
 ### Shared: Dependabot configuration
 
-Always recommend adding `.github/dependabot.yml` for automated dependency
-and action version updates:
-
-```yaml
-version: 2
-updates:
-  # Keep GitHub Actions up to date
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    # Group minor/patch updates to reduce PR noise
-    groups:
-      actions:
-        patterns:
-          - "*"
-
-  # Keep project dependencies up to date
-  - package-ecosystem: "<ecosystem>"  # npm, pip, gomod, cargo, etc.
-    directory: "/"
-    schedule:
-      interval: "weekly"
-```
+Always recommend adding `.github/dependabot.yml` to keep both the
+`github-actions` ecosystem and project dependencies updated. Use the canonical
+example (with the per-ecosystem id mapping) in
+[references/workflow-templates.md](references/workflow-templates.md#dependabot-configuration).
 
 ---
 
@@ -609,22 +506,31 @@ best practices.
 
 ### Verification checklist (all workflows)
 
-- [ ] **Valid YAML**: Proper indentation, no syntax errors
-- [ ] **Triggers correct**: Events match intended behavior (push, PR, tag, schedule)
-- [ ] **Permissions declared**: Explicit `permissions:` at workflow or job level
-- [ ] **Least privilege**: No unnecessary write permissions
-- [ ] **Actions pinned**: All `uses:` reference full SHA (not tags or branches)
-- [ ] **Commands exist**: Every `run:` command references valid scripts, tools, and paths
-- [ ] **Secrets referenced correctly**: All `${{ secrets.* }}` reference expected secret names
-- [ ] **Caching configured**: Dependencies are cached where possible
-- [ ] **Concurrency set**: Workflow has concurrency group to prevent queue buildup
-- [ ] **Branch filters correct**: Push/PR triggers reference correct branch names
-- [ ] **Path filters appropriate**: Path-based triggers match actual project structure
-- [ ] **Matrix strategy sensible**: Tested versions are current and supported
-- [ ] **Artifact handling correct**: Upload/download artifact names are consistent
-- [ ] **Environment protection**: Deploy jobs reference proper environments
-- [ ] **No script injection**: Untrusted input is never used in `run:` directly
-- [ ] **No hardcoded secrets**: No credentials in workflow files
+Each item pairs a requirement with how to detect a violation:
+
+- [ ] **Valid YAML**: proper indentation, no syntax errors
+- [ ] **Triggers correct**: events match intent; watch for `on: push` without a
+  branch filter (runs on every push)
+- [ ] **Permissions declared**: explicit `permissions:` at workflow or job level
+  — a missing block defaults to overly broad access
+- [ ] **Least privilege**: no unnecessary write permissions
+- [ ] **Actions pinned**: every `uses:` is a full SHA — flag any `@vN` or branch ref
+- [ ] **Commands exist**: every `run:` references valid scripts/tools/paths, and
+  matches the project's actual tooling (e.g. not `npm test` when the project uses `pnpm`)
+- [ ] **Secrets referenced correctly**: all `${{ secrets.* }}` names exist; no
+  hardcoded credentials in the file
+- [ ] **Caching configured**: dependencies cached where possible — flag a setup
+  action used without its `cache:` parameter
+- [ ] **Concurrency set**: a `concurrency:` group is present (missing → queue buildup)
+- [ ] **Branch filters correct**: triggers reference the real default branch (e.g.
+  not `master` when default is `main`)
+- [ ] **Path filters appropriate**: `paths:` reference directories that actually exist
+- [ ] **Matrix strategy sensible**: tested versions current; language/tool versions
+  come from the matrix or config, not hardcoded
+- [ ] **Artifact handling correct**: upload/download artifact names are consistent
+- [ ] **Environment protection**: deploy jobs reference proper environments
+- [ ] **No script injection**: untrusted `${{ github.event.* }}` input is never used
+  directly in `run:` blocks
 
 ### Additional brownfield verification
 
@@ -656,20 +562,10 @@ For each workflow:
 7. **(Brownfield) Compare against original** to confirm only planned
    changes were made
 
-### Common errors to catch
-
-| Error | How to Detect |
-|-------|---------------|
-| Unpinned action | `uses:` line has @vN instead of @sha |
-| Missing permissions | No `permissions:` block at workflow or job level |
-| Wrong branch name | Triggers reference `master` when default is `main` |
-| Dead path filter | `paths:` references directory that doesn't exist |
-| Wrong test command | `run: npm test` when project uses `pnpm test` |
-| Missing cache | Setup action used without `cache:` parameter |
-| Script injection | `${{ github.event.* }}` used directly in `run:` block |
-| Overly broad trigger | `on: push` without branch filter runs on every push |
-| Missing concurrency | No `concurrency:` block means queue buildup on rapid pushes |
-| Hardcoded version | Python/Node/Go version hardcoded instead of from matrix or config |
+The "how to detect" hint on each verification checklist item above names the
+common errors to look for (unpinned actions, missing permissions, wrong branch
+names, dead path filters, wrong commands, missing cache/concurrency, script
+injection, hardcoded versions).
 
 ---
 

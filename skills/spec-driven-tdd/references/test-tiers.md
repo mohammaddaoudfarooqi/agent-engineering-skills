@@ -79,50 +79,13 @@ Tools: `uvicorn` / `gunicorn`, `httpx`, `pytest-asyncio`, `testcontainers`,
 
 ### Node / TypeScript — Next.js / Express / Fastify / Hono backend
 
-```typescript
-// tests/smoke/sessions-journey.test.ts
-import { spawn } from "node:child_process";
-import { setTimeout as wait } from "node:timers/promises";
-
-let proc: ReturnType<typeof spawn>;
-
-beforeAll(async () => {
-  proc = spawn("node", ["dist/server.js"], {
-    env: { ...process.env, PORT: "8765", NODE_ENV: "test" },
-  });
-  for (let i = 0; i < 50; i++) {
-    try {
-      const r = await fetch("http://127.0.0.1:8765/healthz");
-      if (r.ok) break;
-    } catch {}
-    await wait(100);
-  }
-});
-
-afterAll(() => proc.kill());
-
-test("POST /api/sessions returns a complete report", async () => {
-  const created = await fetch("http://127.0.0.1:8765/api/sessions", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ topic: "atlas" }),
-  });
-  expect(created.status).toBe(201);
-  const { id } = await created.json();
-
-  for (let i = 0; i < 30; i++) {
-    const r = await fetch(`http://127.0.0.1:8765/api/sessions/${id}`);
-    const body = await r.json();
-    if (body.status === "complete") {
-      expect(body.report.content.toLowerCase()).toContain("atlas");
-      expect(body.report.content.length).toBeGreaterThan(500);
-      return;
-    }
-    await wait(1000);
-  }
-  throw new Error("session never completed");
-});
-```
+Same shape as the Python example above: `spawn("node", ["dist/server.js"], …)`
+with `PORT`/`NODE_ENV` in the env, poll `/healthz` with `fetch` in a
+`beforeAll` (kill the process in `afterAll`), then `POST /api/sessions`,
+assert `status === 201`, and poll `GET /api/sessions/:id` until
+`status === "complete"` before asserting the report contains the topic
+and exceeds the minimum length. Use `node:child_process` `spawn` and
+`node:timers/promises` `setTimeout` for the wait loop.
 
 ### Frontend — React / Vue / Svelte SPA
 

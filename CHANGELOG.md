@@ -6,6 +6,28 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-07-08
+
+### Changed
+
+- Trimmed every skill's `SKILL.md` `description` to under 1000 characters
+  while preserving what each does, when to use it, its triggers, and its
+  negative constraints.
+- De-duplicated skill bodies and reference files (~1,045 lines of
+  duplication removed, 880 net). Each `SKILL.md` no longer re-embeds
+  content its own linked references own (SHA pinning, Dependabot config,
+  EARS tables, README section lists, tier/mock-parity contracts);
+  duplicated blocks are now pointers to the canonical location.
+  Progressive-disclosure clean-up only — no guidance, rule tables, or
+  per-ecosystem detail removed. Workflow Router structure and phase
+  names unchanged.
+
+### Added
+
+- `spec-driven-tdd/references/bootstrap-tests.md` — the Phase 3
+  test-infrastructure how-to, extracted from `SKILL.md` so the main file
+  stays a lean router + phase overview.
+
 ## [0.3.0] - 2026-07-04
 
 ### Added

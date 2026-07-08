@@ -12,38 +12,19 @@ The skill writes raw scanner output and the rendered report to `.production-read
 ├── .cache-key                       ← HEAD SHA used for the last successful scan
 ├── .gitignore                       ← auto-written; contains '*' so this dir self-excludes
 ├── findings.sarif                   ← aggregate, GitHub code-scanning compatible
-└── raw/
-    ├── secrets.trufflehog.json
-    ├── secrets.gitleaks.json
-    ├── secrets.detect-secrets.json
-    ├── deps.osv.json
-    ├── deps.pnpm.json               ← (or deps.npm.json depending on package manager)
-    ├── deps.pip-audit.<dir>.<file>.json
-    ├── sast.semgrep.json
-    ├── sast.bandit.json
-    ├── sast.ruff.json
-    ├── containers.trivy-fs.json
-    ├── containers.hadolint.json
-    ├── containers.dockle.json       ← only if PRR_IMAGE_TAG is set
-    ├── k8s_iac.checkov.json
-    ├── k8s_iac.kube-score.json
-    ├── k8s_iac.polaris.json
-    ├── k8s_iac.kubescape.json
-    ├── repo_posture.scorecard.json
-    ├── observability.json           ← passthrough schema
-    ├── resilience.semgrep.json
-    ├── docs.json                    ← passthrough schema
-    ├── frontend.lhci.json           ← Lighthouse CI runs (only if a build artifact exists)
-    ├── frontend.note.json           ← present when frontend phase skipped
-    ├── lhci/                        ← raw LHR-*.json reports
-    ├── dast.zap.json                ← only if --include=dast
-    ├── load.summary.<name>.json     ← per k6 script summary, only if --include=load
-    ├── load.note.json               ← present when load phase skipped
-    ├── visual.json                  ← passthrough schema, only if --include=visual
-    ├── visual/                      ← screenshots + run.log (only if --include=visual)
-    ├── <phase>.log                  ← stdout/stderr of each phase
-    └── <phase>.status               ← exit code of each phase ("0" on success)
+└── raw/                             ← per-tool output + per-phase .log/.status files
 ```
+
+Each tool writes `raw/<phase>.<tool>.json` (e.g. `secrets.trufflehog.json`,
+`k8s_iac.checkov.json`), plus a `<phase>.log` and `<phase>.status` per phase.
+Non-obvious cases:
+
+- `deps.pnpm.json` vs `deps.npm.json` — depends on the detected package manager; `deps.pip-audit.<dir>.<file>.json` is per Python project.
+- `containers.dockle.json` — only if `PRR_IMAGE_TAG` is set.
+- `observability.json`, `docs.json`, `visual.json` — passthrough schema (phase writes the finding schema directly).
+- `<phase>.note.json` — present when that phase was skipped (e.g. `frontend.note.json`, `load.note.json`).
+- `lhci/` — raw Lighthouse `LHR-*.json` reports; `visual/` — screenshots + `run.log` (only with `--include=visual`).
+- `dast.zap.json` (`--include=dast`), `load.summary.<name>.json` (per k6 script, `--include=load`).
 
 ## Cache key
 

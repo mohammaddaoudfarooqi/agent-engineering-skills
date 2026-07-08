@@ -3,25 +3,6 @@
 Deterministic repository analysis for GitHub Actions workflow generation.
 Follow this sequence to identify project type, ecosystem, and pipeline needs.
 
-## Table of Contents
-- [Discovery Sequence](#discovery-sequence)
-- [Step 1: Language Detection](#step-1-language-detection)
-- [Step 2: Package Manager Detection](#step-2-package-manager-detection)
-- [Step 3: Framework Detection](#step-3-framework-detection)
-- [Step 4: Build System Detection](#step-4-build-system-detection)
-- [Step 5: Test Infrastructure Detection](#step-5-test-infrastructure-detection)
-- [Step 6: Lint and Format Detection](#step-6-lint-and-format-detection)
-- [Step 7: Container Detection](#step-7-container-detection)
-- [Step 8: Infrastructure as Code Detection](#step-8-infrastructure-as-code-detection)
-- [Step 9: Monorepo Detection](#step-9-monorepo-detection)
-- [Step 10: Deployment Target Detection](#step-10-deployment-target-detection)
-- [Step 11: Existing CI Detection](#step-11-existing-ci-detection)
-- [Step 12: Branch and Release Strategy](#step-12-branch-and-release-strategy)
-- [Composite Profile](#composite-profile)
-- [Pipeline Decision Matrix](#pipeline-decision-matrix)
-
----
-
 ## Discovery Sequence
 
 Run each step in order. Each step builds on the previous.

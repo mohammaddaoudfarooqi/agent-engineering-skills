@@ -6,40 +6,34 @@ description: >
   significance inflation, marketing language, em-dash overuse, copula avoidance,
   rule-of-three, AI vocabulary (leverage, robust, delve, seamless), uniform
   sentence length, false balance, sycophancy, and chatbot artifacts, while
-  preserving technical accuracy and matching the register of the document type.
+  preserving technical accuracy and the document's register.
   Use when asked to humanize, de-AI, naturalize, or polish text, or when writing
-  or editing enterprise documentation, technical design docs, API references,
-  reports, executive summaries, status updates, emails, or blog posts and the
-  output must not read as AI-generated.
-  To generate documentation from a codebase, use doc-authoring; this skill
-  humanizes prose that already exists or that another skill or model produced.
+  or editing enterprise docs, design docs, API references, reports, executive
+  summaries, status updates, emails, or blog posts that must not read as
+  AI-generated. To generate documentation from a codebase, use doc-authoring;
+  this skill humanizes prose that already exists.
   Do NOT use to evade plagiarism or AI-detection systems for deceptive purposes,
   or to alter the factual content, terminology, or meaning of a document.
 ---
 
 # Text Humanizer
 
-Make enterprise text read as if a competent person wrote it. That is two jobs, not
-one. Removing AI tells is half the work; the other half is replacing them with
-prose that is concrete and pitched to the right register. Text that is merely
-"clean" can still give itself away when it is voiceless, evenly paced, and hedged
-on every point.
+Make enterprise text read as if a competent person wrote it. That is two jobs:
+removing AI tells, and replacing them with prose that is concrete and pitched to
+the right register. Text that is merely "clean" still gives itself away when it is
+voiceless, evenly paced, and hedged on every point. This is not a game against
+detectors; never bend facts, terminology, or meaning to make a sentence flow.
 
-This skill applies to new content, rewrites of existing drafts, and in-place
-editing. It covers documentation, technical design docs, API references, reports,
-executive summaries, status updates, emails, and blog posts.
+Applies to new content, rewrites, and in-place editing across documentation,
+design docs, API references, reports, executive summaries, status updates, emails,
+and blog posts.
 
-**Framing:** Good writing is concrete and varied, and it commits to a point. That
-is also what reads as human, which is the whole reason it works here. This is not a
-game against detectors. Never bend facts, terminology, or meaning to make a
-sentence flow.
-
-Two layers matter, and the second is the one most work neglects. The surface layer
-is vocabulary, punctuation, and rhythm: real, worth fixing, but shallow, and newer
-models plus a single editing pass wash most of it out. The structural layer is what
-the document names, whether it explains its own point, whether it resolves tension
-it never earned, and how it is shaped. That layer is what actually separates human
-from machine writing, and word-swaps leave it untouched. Weight the effort there.
+Two layers matter, and most work neglects the second. The surface layer is
+vocabulary, punctuation, and rhythm: worth fixing, but shallow, and newer models
+plus one editing pass wash most of it out. The structural layer is what the
+document names, whether it explains its own point, whether it resolves tension it
+never earned, and how it is shaped. That layer separates human from machine writing
+and word-swaps leave it untouched. Weight the effort there.
 
 ## Workflow Router
 
@@ -187,11 +181,8 @@ Apply, in roughly this order:
    split others into a real mix of short, medium, and long.
 6. **Give the piece a spine** (pattern 35). Cut paragraphs that only re-summarize.
    Use connectives that signal real logical dependence, not additive filler.
-7. **Fix the discourse tells** (patterns 39-42), the structural half word-swaps miss.
-   Cut the takeaway sentences and self-explanation (39). Name specifics where the
-   draft stayed generic (40). Restore honest open questions and accepted risks
-   instead of manufactured closure (41). Let content set the section weights instead
-   of a default skeleton (42).
+7. **Fix the discourse tells** (patterns 39-42, defined in Phase 3), the structural
+   half word-swaps miss.
 8. **Preserve meaning, terminology, and coverage.** If the original has five
    sections, the rewrite has five. Do not drop technical precision to make prose
    flow.
@@ -274,10 +265,9 @@ A status-report paragraph showing the full loop.
 > seconds. Event-based invalidation is the fix, and it is scheduled for next
 > sprint.
 
-**Changes:** cut "leverage / robust / significantly enhance / pivotal / journey
-toward excellence" and the "faster, reliable, scalable" triad; removed the em dash
-and the generic upbeat closer; replaced every vague claim with a measured figure;
-named the open problem and the plan instead of "challenges remain."
+The rewrite cuts the AI vocabulary and rule-of-three triad, drops the em dash and
+upbeat closer, replaces every vague claim with a measured figure, and names the
+open problem instead of "challenges remain."
 
 ## Worked Example (Discourse patterns)
 
@@ -309,11 +299,7 @@ writing because of patterns 39-42. It is a design-doc excerpt.
 > need the payload-offload-to-S3 pattern in place before cutover, and that work is not
 > yet scheduled.
 
-**Changes:** cut the "demonstrates the importance" gloss and the "In summary" recap
-(39); named the actual services, cost, volume, and incident (40); replaced "some
-risk... we are confident" with the specific unresolved blocker and its missing
-prerequisite (41). No vocabulary or punctuation needed fixing; the tells were all
-structural.
+No vocabulary or punctuation needed fixing here; every tell was structural (39-41).
 
 ---
 
@@ -340,8 +326,7 @@ Problem
   +-> Draft still reads AI after one pass
         +-> The tells left are almost always structural, not lexical. Run the Audit
             phase on cadence (34), argument spine (35), and the discourse tells
-            (39-42): over-determination, missing specifics, false closure, template
-            shape. Word-swaps do not touch these.
+            (39-42, defined in Phase 3). Word-swaps do not touch these.
 ```
 
 **Never fabricate specifics.** Replacing a vague claim with a made-up number is
@@ -353,16 +338,7 @@ worse than leaving it vague. When data is missing, say so.
 
 ## Reference Files
 
-- **Pattern catalog**: See [references/pattern-catalog.md](references/pattern-catalog.md)
-  for all 42 numbered AI-writing patterns with before/after rewrites (including the
-  discourse-level tells 39-42 that survive surface editing), plus detection guidance
-  (false positives, signs of human writing, why structure beats vocabulary).
-- **Enterprise standards**: See [references/enterprise-standards.md](references/enterprise-standards.md)
-  for quantification, stating assumptions, taking positions, BLUF, punctuation
-  rules, and the editing-pass checklist.
-- **Register guide**: See [references/register-guide.md](references/register-guide.md)
-  for the document-type register matrix, the personality decision, and voice
-  calibration.
-- **Word lists**: See [references/word-lists.md](references/word-lists.md)
-  for grep-able lists of AI vocabulary, corporate jargon, filler phrases, opening
-  clichés, chatbot artifacts, and markup leakage, with plain replacements.
+- [references/pattern-catalog.md](references/pattern-catalog.md) — all 42 numbered patterns with before/after rewrites, plus detection guidance.
+- [references/enterprise-standards.md](references/enterprise-standards.md) — quantification, assumptions, positions, BLUF, punctuation, editing-pass checklist.
+- [references/register-guide.md](references/register-guide.md) — document-type register matrix, the personality decision, voice calibration.
+- [references/word-lists.md](references/word-lists.md) — grep-able lists of AI vocabulary, jargon, filler, clichés, chatbot artifacts, and markup leakage, with replacements.

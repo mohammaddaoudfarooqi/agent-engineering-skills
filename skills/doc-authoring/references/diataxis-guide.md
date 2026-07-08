@@ -79,12 +79,6 @@ A strict linear sequence:
 4. ...
 5. Summary of what was accomplished + next steps
 
-### Boundary
-
-A tutorial TEACHES. It does not explain (link to Explanation), does not
-provide reference detail (link to Reference), and does not solve an
-arbitrary problem (that is a How-to Guide).
-
 ---
 
 ## Type 2: How-to Guides (Task-Oriented)
@@ -129,12 +123,6 @@ A series of action steps, ordered logically. May include:
 - Verification step at the end
 
 No preamble, no teaching, no extended explanation.
-
-### Boundary
-
-A how-to guide DIRECTS. It does not teach (that is a Tutorial), does not
-explain (link to Explanation), and does not catalog all options (that is
-Reference).
 
 ---
 
@@ -183,12 +171,6 @@ Organized by the product's own logical structure:
 - CLI → commands → flags
 
 Each entry in the same format. Tables for parameters. Code blocks for examples.
-
-### Boundary
-
-Reference DESCRIBES. It does not instruct (that is a How-to), does not
-teach (that is a Tutorial), and does not explain reasoning (that is
-Explanation). If a reader needs to understand why, link to Explanation.
 
 ---
 
@@ -247,17 +229,14 @@ Common patterns:
 - "How X works" deep dives
 - Background on conventions or patterns used
 
-### Boundary
-
-Explanation EXPLAINS. It does not instruct (that is a How-to), does not
-teach step-by-step (that is a Tutorial), and does not catalog interfaces
-(that is Reference).
-
 ---
 
 ## Mixing Types Is the Primary Failure Mode
 
 The most common documentation problem is mixing types within a single document.
+Each type has one job and defers the rest by linking: a **Tutorial** teaches, a
+**How-to** directs, **Reference** describes, and **Explanation** explains.
+Whenever a document starts doing another type's job, that is the failure below.
 
 | Symptom | What Went Wrong |
 |---------|----------------|
@@ -278,23 +257,11 @@ instead. For example:
 
 ---
 
-## Classification Decision Tree
+## Edge cases
 
-```
-Is the reader learning or working?
-  |
-  LEARNING --> Is the content practical or theoretical?
-  |             |
-  |             PRACTICAL --> TUTORIAL
-  |             THEORETICAL --> EXPLANATION
-  |
-  WORKING --> Is the content practical or theoretical?
-                |
-                PRACTICAL --> HOW-TO GUIDE
-                THEORETICAL --> REFERENCE
-```
+To classify a document, use the Quick Classification table above (learning vs.
+working, practical vs. theoretical). Common documents resolve as follows:
 
-### Edge cases
 
 | Document | Why It's This Type |
 |----------|--------------------|

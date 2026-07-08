@@ -191,13 +191,9 @@ No user-visible behavior changes unless explicitly listed below.
 - [What is NOT being refactored in this iteration]
 
 ## Test Infrastructure (include ONLY if no tests exist)
-- **Framework:** [chosen framework and version]
-- **Rationale:** [why this framework — stack compatibility, team convention, etc.]
-- **Runner command:** [e.g., `npm test`, `pytest`, `go test ./...`]
-- **Config file:** [e.g., `vitest.config.ts`, `pytest.ini`]
-- **Test location:** [co-located with source | separate `tests/` directory]
-- **Naming convention:** [e.g., `*.test.ts`, `test_*.py`, `*_test.go`]
-- **Characterization test scope:** [ALL externally observable behavior of refactored code — be thorough]
+Use the Test Infrastructure block from the design-delta.md template
+below. For a refactor, set **Characterization test scope** to ALL
+externally observable behavior of the refactored code — be thorough.
 ```
 
 ---
@@ -486,13 +482,12 @@ Any API versioning needed? Any feature flags?]
 
 ## EARS Notation Reference
 
+For the core EARS patterns (Ubiquitous, Event-Driven, State-Driven,
+Unwanted, Complex) see the EARS table in SKILL.md Phase 2. One
+additional pattern not listed there:
+
 | Pattern | Template | Example |
 |---------|----------|---------|
-| **Ubiquitous** | THE SYSTEM SHALL [behavior] | THE SYSTEM SHALL encrypt all data at rest |
-| **Event-Driven** | WHEN [event] THE SYSTEM SHALL [behavior] | WHEN a user submits invalid data THE SYSTEM SHALL display validation errors |
-| **State-Driven** | WHILE [state] THE SYSTEM SHALL [behavior] | WHILE in maintenance mode THE SYSTEM SHALL reject write operations |
-| **Unwanted** | IF [condition] THEN THE SYSTEM SHALL [behavior] | IF the DB connection fails THEN THE SYSTEM SHALL retry 3 times |
-| **Complex** | WHILE [state] WHEN [event] THE SYSTEM SHALL [behavior] | WHILE authenticated WHEN requesting protected resource THE SYSTEM SHALL return it |
 | **Optional** | WHERE [feature] THE SYSTEM SHALL [behavior] | WHERE premium tier is enabled THE SYSTEM SHALL allow batch exports |
 
 **Anti-patterns:**

@@ -1,14 +1,11 @@
 # Register and Voice Guide
 
 "Human voice" does not mean "casual voice." It means the register a competent
-person in that role would actually use. For high-stakes reference material,
-neutral and plain *is* the human default. Personality is appropriate only where
-the reader expects a person behind the words.
-
-The most common failure when humanizing enterprise text is over-correction:
-turning a precise API reference into chatty prose, or injecting first-person
-opinions into a legal document. Match the register to the document type first,
-then remove AI tells within that register.
+person in that role would use. For high-stakes reference material, neutral and
+plain *is* the human default; personality is appropriate only where the reader
+expects a person behind the words. The most common failure when humanizing
+enterprise text is over-correction: chatty API references, first-person opinions in
+legal text. Match register to document type first, then remove AI tells within it.
 
 ## Register by Document Type
 

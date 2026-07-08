@@ -149,13 +149,7 @@ You have [summary of what was accomplished]. From here you can:
 - [Link to reference docs for deeper exploration]
 ```
 
-### Tutorial rules reminder
-
-- One path, no choices. Guide the learner through exactly one sequence.
-- Every step produces a visible result.
-- Do not explain concepts. Link to Explanation docs instead.
-- Use "we" language: "First, we create..." or "Notice that..."
-- Test every step. A broken tutorial destroys learner trust.
+> Follow the Tutorial rules in [diataxis-guide.md](diataxis-guide.md#type-1-tutorials-learning-oriented).
 
 ---
 
@@ -191,37 +185,45 @@ https://api.example.com/v1
 
 ### [Resource Name]
 
-#### GET /[resource]
+#### [METHOD] /[resource]
 
-[One-line description of what this returns.]
+[One-line description of what this endpoint does.]
 
-**Parameters:**
+Repeat this block for each endpoint (GET, POST, PUT, PATCH, DELETE). The
+shape is the same; the method-specific differences are noted inline.
+
+**Parameters** (for GET/DELETE — query or path params):
 
 | Name | In | Type | Required | Description |
 |------|----|------|----------|-------------|
-| [param] | query | string | No | [description] |
-| [param] | query | integer | No | [description, default: value] |
+| [param] | query | string | No | [description, default: value] |
 
-**Response: 200 OK**
+**Request Body** (for POST/PUT/PATCH — replaces the parameter table):
 
-```json
-{
-  "[field]": "[type — description]",
-  "[field]": "[type — description]"
-}
-```
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| [field] | string | Yes | [description] |
 
 **Example:**
 
 ```bash
+# GET: no body
 curl -H "Authorization: Bearer $TOKEN" \
   https://api.example.com/v1/[resource]?[param]=value
+
+# POST/PUT/PATCH: add -X METHOD, Content-Type, and -d body
+curl -X POST -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"[field]": "value"}' \
+  https://api.example.com/v1/[resource]
 ```
+
+**Response:** `200 OK` for GET/PUT/PATCH, `201 Created` for POST, `204 No Content` for DELETE.
 
 ```json
 {
   "id": "abc-123",
-  "name": "Example"
+  "[field]": "value"
 }
 ```
 
@@ -232,35 +234,6 @@ curl -H "Authorization: Bearer $TOKEN" \
 | 400 | INVALID_PARAM | [description] |
 | 401 | UNAUTHORIZED | [description] |
 | 404 | NOT_FOUND | [description] |
-
-#### POST /[resource]
-
-[One-line description.]
-
-**Request Body:**
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| [field] | string | Yes | [description] |
-| [field] | integer | No | [description, default: value] |
-
-**Example Request:**
-
-```bash
-curl -X POST -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"[field]": "value"}' \
-  https://api.example.com/v1/[resource]
-```
-
-**Response: 201 Created**
-
-```json
-{
-  "id": "new-id",
-  "[field]": "value"
-}
-```
 ```
 
 ### For Library APIs
@@ -296,30 +269,12 @@ const result = functionName("input", { option: true });
 
 [One-line description of what this class represents.]
 
-#### `new ClassName(config)`
-
-**Parameters:**
-
-| Name | Type | Description |
-|------|------|-------------|
-| config | Config | [description] |
-
-#### `instance.method(param)`
-
-[One-line description.]
-
-**Parameters:** [same format as above]
-**Returns:** [type and description]
+Document the constructor (`new ClassName(config)`) and each public method
+(`instance.method(param)`) using the same function block as above: one-line
+description, Parameters table, Returns, Throws, and an Example.
 ```
 
-### API reference rules reminder
-
-- Mirror the code structure (modules, classes, endpoints as they appear in code)
-- Document EVERY public interface — completeness is mandatory
-- Neutral, factual voice. No opinions or instruction.
-- Include at least one example per endpoint/function
-- Document both success and error cases
-- Parameter tables must include: name, type, required/default, description
+> Follow the Reference rules in [diataxis-guide.md](diataxis-guide.md#type-3-reference-information-oriented): mirror the code structure, document every public interface, one example each, cover success and error cases.
 
 ---
 
@@ -451,14 +406,13 @@ cookies."]
 
 ### ADR rules reminder
 
+ADRs are an Explanation type; follow the Explanation rules (value-neutral
+context, active-voice decision, honest trade-offs, no manufactured closure) in
+[diataxis-guide.md](diataxis-guide.md#type-4-explanation-understanding-oriented).
+ADR-specific mechanics:
+
 - One decision per ADR. Never bundle.
-- Context is value-neutral (describe forces, not opinions).
-- Decision uses active voice ("We will...").
 - Consequences include BOTH positive and negative effects.
-- Do not manufacture closure. If every Negative consequence is followed by a
-  reassurance that cancels it, the ADR is hiding the trade-off, not recording it.
-  Leave the unresolved risks unresolved on the page. A real decision has costs the
-  team simply accepted; name them plainly and do not tie a bow on each one.
 - Never delete ADRs. Mark superseded ones and link to replacement.
 - Keep to 1-2 pages maximum.
 - Number sequentially. Never reuse numbers.
@@ -728,8 +682,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - **Reverse chronological** order (newest first)
 - **ISO 8601 dates** (YYYY-MM-DD)
 - **Unreleased section** at top for upcoming changes
-- **Write for humans.** Describe the user-visible effect, not the implementation.
-- **Never use raw git log.** Curate and summarize.
+- **Write for humans, never raw git log.** See the "Git log as changelog"
+  anti-pattern in [writing-rules.md](writing-rules.md#anti-patterns).
 
 ---
 

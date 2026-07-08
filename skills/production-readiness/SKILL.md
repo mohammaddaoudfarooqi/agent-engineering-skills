@@ -15,13 +15,9 @@ Tools used (all OSS): Trivy, Semgrep CE, TruffleHog, Gitleaks, detect-secrets, O
 
 ## When to invoke
 
-Invoke when the user asks any of:
-- "Is this codebase production-ready?"
-- "Run a production readiness check / PRR / pre-release audit"
-- "Scan for security/perf/observability/K8s issues before we ship"
-- "Generate a Go/No-Go report"
-
-Do NOT invoke for narrow questions ("is this one function safe?") — use `security-review` instead.
+Invoke on the signals in the Workflow Router table below (prod-ready check, PRR,
+pre-release audit, Go/No-Go, ship-readiness scan). Do NOT invoke for narrow
+questions ("is this one function safe?") — use `security-review` instead.
 
 ## Workflow Router
 
@@ -170,20 +166,7 @@ production-readiness/
 │   ├── detect_stack.sh                   ← writes stack.json
 │   ├── scan.sh                           ← phase orchestrator
 │   ├── render_report.py                  ← finding aggregator + Markdown writer
-│   ├── phases/
-│   │   ├── secrets.sh
-│   │   ├── deps.sh
-│   │   ├── sast.sh
-│   │   ├── containers.sh
-│   │   ├── k8s_iac.sh
-│   │   ├── repo_posture.sh
-│   │   ├── observability.sh
-│   │   ├── frontend.sh
-│   │   ├── resilience.sh
-│   │   ├── docs.sh
-│   │   ├── dast.sh                       ← opt-in (ZAP)
-│   │   ├── load.sh                       ← opt-in (k6)
-│   │   └── visual.sh                     ← opt-in (Playwright)
+│   ├── phases/*.sh                       ← one per phase row in the Phases table above
 │   └── semgrep-rules/
 │       └── resilience.yml
 ├── references/

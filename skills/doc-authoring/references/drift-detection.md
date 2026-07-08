@@ -96,15 +96,8 @@ docs don't cover.
 ### Missing coverage detection
 
 ```
-For each public interface found in Phase 0 (repo analysis):
-  1. Search the existing docs for a reference to it
-  2. If not found → mark as MISSING
-
-For each env var found in Phase 0:
-  1. Search the existing docs for a reference to it
-  2. If not found → mark as MISSING
-
-For each config file/option found in Phase 0:
+For each item found in Phase 0 — public interfaces, env vars,
+config files/options:
   1. Search the existing docs for a reference to it
   2. If not found → mark as MISSING
 ```
@@ -128,25 +121,11 @@ Identify documentation that describes things that no longer exist.
 
 ### Dead content detection
 
-```
-For each documented API endpoint:
-  Grep for route definition → if not found → DEAD
-
-For each documented function/class:
-  Grep for definition → if not found → DEAD
-
-For each documented env var:
-  Grep for env var access → if not found → DEAD
-
-For each documented file path:
-  Check file exists → if not found → DEAD
-
-For each internal link:
-  Check target exists → if broken → DEAD LINK
-
-For each documented CLI command:
-  Check CLI definition → if not found → DEAD
-```
+This is the same grep-and-check lookup as Steps 1–2, run in the reverse
+direction: for each documented item (endpoint, function/class, env var, file
+path, internal link, CLI command), locate its source of truth using the
+verification method from the Step 1 table. If the source no longer exists, mark
+the item DEAD (a broken internal link is a DEAD LINK).
 
 ### Handling dead content
 

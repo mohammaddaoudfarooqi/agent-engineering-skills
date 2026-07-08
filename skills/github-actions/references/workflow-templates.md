@@ -9,31 +9,11 @@ Customize for each project based on repository discovery results.
 - Concurrency groups enabled
 - Dependency caching enabled
 
-## Table of Contents
-- [Node.js / TypeScript CI](#nodejs--typescript-ci)
-- [Python CI](#python-ci)
-- [Go CI](#go-ci)
-- [Rust CI](#rust-ci)
-- [Java (Gradle) CI](#java-gradle-ci)
-- [Java (Maven) CI](#java-maven-ci)
-- [.NET CI](#net-ci)
-- [Ruby CI](#ruby-ci)
-- [Docker Build and Push](#docker-build-and-push)
-- [Terraform Validation and Deploy](#terraform-validation-and-deploy)
-- [Release: npm Publish](#release-npm-publish)
-- [Release: PyPI Publish](#release-pypi-publish)
-- [Release: Go Binary](#release-go-binary)
-- [Release: Rust Binary](#release-rust-binary)
-- [Release: GitHub Release](#release-github-release)
-- [Monorepo CI (Turborepo)](#monorepo-ci-turborepo)
-- [Monorepo CI (Nx)](#monorepo-ci-nx)
-- [Monorepo CI (Path Filter)](#monorepo-ci-path-filter)
-- [Scheduled Security Scan](#scheduled-security-scan)
-- [Dependabot Configuration](#dependabot-configuration)
+## Shared CI header
 
----
-
-## Node.js / TypeScript CI
+All CI templates below share the same top-level `name`/`on`/`permissions`/
+`concurrency` header. It is shown once here; each ecosystem template omits it
+and shows only the `jobs:` body. Prepend this header to any CI template.
 
 ```yaml
 name: CI
@@ -50,7 +30,18 @@ permissions:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+```
 
+Non-CI templates (Docker, Terraform, releases, scheduled scans) show their own
+full header because their triggers and permissions differ.
+
+---
+
+## Node.js / TypeScript CI
+
+Prepend the [Shared CI header](#shared-ci-header).
+
+```yaml
 jobs:
   ci:
     name: Lint, Test, Build
@@ -104,22 +95,9 @@ jobs:
 
 ## Python CI
 
+Prepend the [Shared CI header](#shared-ci-header).
+
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Lint and Test
@@ -180,22 +158,9 @@ jobs:
 
 ## Go CI
 
+Prepend the [Shared CI header](#shared-ci-header).
+
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Lint, Test, Build
@@ -242,22 +207,9 @@ jobs:
 
 ## Rust CI
 
+Prepend the [Shared CI header](#shared-ci-header).
+
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Check, Test, Clippy
@@ -293,24 +245,13 @@ jobs:
 
 ---
 
-## Java (Gradle) CI
+## Java CI (Gradle / Maven)
+
+Prepend the [Shared CI header](#shared-ci-header). The template below shows
+Gradle; the two commented lines switch it to Maven (change `cache: gradle` to
+`cache: maven`, drop the `chmod`/Gradle steps, and use the Maven build step).
 
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Build and Test
@@ -325,82 +266,34 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          cache: gradle
+          cache: gradle  # Maven: cache: maven
 
+      # --- Gradle variant ---
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Build with Gradle
         run: ./gradlew build --no-daemon --stacktrace
 
+      # --- Maven variant (replace the two Gradle steps above) ---
+      # - name: Build with Maven
+      #   run: mvn -B verify --no-transfer-progress
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@<SHA>  # v4
         with:
           name: test-reports
-          path: build/reports/tests/
-```
-
----
-
-## Java (Maven) CI
-
-```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
-jobs:
-  ci:
-    name: Build and Test
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@<SHA>  # v4
-
-      - name: Setup JDK 21
-        uses: actions/setup-java@<SHA>  # v4
-        with:
-          distribution: temurin
-          java-version: 21
-          cache: maven
-
-      - name: Build with Maven
-        run: mvn -B verify --no-transfer-progress
+          path: build/reports/tests/  # Maven: target/surefire-reports/
 ```
 
 ---
 
 ## .NET CI
 
+Prepend the [Shared CI header](#shared-ci-header).
+
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Build and Test
@@ -445,22 +338,9 @@ jobs:
 
 ## Ruby CI
 
+Prepend the [Shared CI header](#shared-ci-header).
+
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Lint and Test
@@ -761,7 +641,40 @@ jobs:
 
 ---
 
-## Release: Go Binary
+## Shared: create-release job
+
+The binary-release templates below all end with the same `create-release`
+job. It is shown once here; the templates reference it as `<create-release job>`.
+
+```yaml
+  create-release:
+    name: Create GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@<SHA>  # v4
+
+      - name: Create Release
+        uses: actions/github-script@<SHA>  # v7
+        with:
+          script: |
+            const release = await github.rest.repos.createRelease({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              tag_name: context.ref.replace('refs/tags/', ''),
+              generate_release_notes: true,
+            });
+            // Upload artifacts to release
+```
+
+---
+
+## Release: Go / Rust Binary
+
+One matrix-based binary release template covers both Go and Rust. The template
+shows the Go build job; the commented block swaps in the Rust setup/build/rename
+steps and matrix. Append the [shared create-release job](#shared-create-release-job).
 
 ```yaml
 name: Release
@@ -777,9 +690,10 @@ jobs:
   build:
     name: Build Binary
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 15  # Rust: 30
     strategy:
       matrix:
+        # Go matrix (goos/goarch); Rust uses `target` instead — see below
         include:
           - os: ubuntu-latest
             goos: linux
@@ -797,6 +711,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@<SHA>  # v4
 
+      # --- Go build ---
       - name: Setup Go
         uses: actions/setup-go@<SHA>  # v5
         with:
@@ -808,89 +723,21 @@ jobs:
           GOARCH: ${{ matrix.goarch }}
         run: go build -o ${{ matrix.artifact }} ./cmd/myapp
 
-      - name: Upload release asset
-        uses: actions/upload-artifact@<SHA>  # v4
-        with:
-          name: ${{ matrix.artifact }}
-          path: ${{ matrix.artifact }}
-
-  create-release:
-    name: Create GitHub Release
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download all artifacts
-        uses: actions/download-artifact@<SHA>  # v4
-
-      - name: Create Release
-        uses: actions/github-script@<SHA>  # v7
-        with:
-          script: |
-            const fs = require('fs');
-            const release = await github.rest.repos.createRelease({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              tag_name: context.ref.replace('refs/tags/', ''),
-              generate_release_notes: true,
-            });
-            // Upload artifacts to release
-```
-
-**Customization points:**
-- Matrix entries — add/remove OS/arch combos as needed
-- Build command — adjust `./cmd/myapp` to your binary path
-- Use `go-version-file: go.mod` to match the project's Go version
-- Add `-ldflags "-s -w -X main.version=${{ github.ref_name }}"` for version embedding
-
----
-
-## Release: Rust Binary
-
-```yaml
-name: Release
-
-on:
-  push:
-    tags: ['v*.*.*']
-
-permissions:
-  contents: write  # Create GitHub Release
-
-jobs:
-  build:
-    name: Build Binary
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-latest
-            target: x86_64-unknown-linux-gnu
-            artifact: myapp-linux-amd64
-          - os: macos-latest
-            target: aarch64-apple-darwin
-            artifact: myapp-darwin-arm64
-          - os: windows-latest
-            target: x86_64-pc-windows-msvc
-            artifact: myapp-windows-amd64.exe
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@<SHA>  # v4
-
-      - name: Setup Rust
-        uses: actions-rust-lang/setup-rust-toolchain@<SHA>  # v1
-        with:
-          target: ${{ matrix.target }}
-
-      - name: Build
-        run: cargo build --release --target ${{ matrix.target }}
-
-      - name: Rename binary
-        shell: bash
-        run: |
-          SRC=target/${{ matrix.target }}/release/myapp
-          if [ "${{ runner.os }}" = "Windows" ]; then SRC="${SRC}.exe"; fi
-          cp "$SRC" "${{ matrix.artifact }}"
+      # --- Rust build (replace the Go steps above; and in the matrix use
+      #     `target:` values x86_64-unknown-linux-gnu / aarch64-apple-darwin /
+      #     x86_64-pc-windows-msvc instead of goos/goarch) ---
+      # - name: Setup Rust
+      #   uses: actions-rust-lang/setup-rust-toolchain@<SHA>  # v1
+      #   with:
+      #     target: ${{ matrix.target }}
+      # - name: Build
+      #   run: cargo build --release --target ${{ matrix.target }}
+      # - name: Rename binary
+      #   shell: bash
+      #   run: |
+      #     SRC=target/${{ matrix.target }}/release/myapp
+      #     if [ "${{ runner.os }}" = "Windows" ]; then SRC="${SRC}.exe"; fi
+      #     cp "$SRC" "${{ matrix.artifact }}"
 
       - name: Upload release asset
         uses: actions/upload-artifact@<SHA>  # v4
@@ -898,37 +745,23 @@ jobs:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.artifact }}
 
-  create-release:
-    name: Create GitHub Release
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download all artifacts
-        uses: actions/download-artifact@<SHA>  # v4
-
-      - name: Create Release
-        uses: actions/github-script@<SHA>  # v7
-        with:
-          script: |
-            const fs = require('fs');
-            const release = await github.rest.repos.createRelease({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              tag_name: context.ref.replace('refs/tags/', ''),
-              generate_release_notes: true,
-            });
-            // Upload artifacts to release
+  # <create-release job> — see Shared: create-release job
 ```
 
 **Customization points:**
-- `target:` — add targets for your supported platforms
-- Binary name — replace `myapp` with your crate's binary name
-- Add `--features` flags if needed for release builds
-- Consider `cargo-zigbuild` for easier cross-compilation
+- Matrix entries — add/remove OS/arch (Go) or `target` (Rust) combos as needed
+- Go: adjust `./cmd/myapp` build path; use `go-version-file: go.mod`; add
+  `-ldflags "-s -w -X main.version=${{ github.ref_name }}"` for version embedding
+- Rust: replace `myapp` with your crate's binary name; add `--features` flags
+  as needed; consider `cargo-zigbuild` for easier cross-compilation
 
 ---
 
 ## Release: GitHub Release
+
+Tag-triggered release with no binary build — just cut a GitHub Release. Uses the
+same `createRelease` github-script call as the [shared create-release
+job](#shared-create-release-job), inlined here since there are no artifacts.
 
 ```yaml
 name: Release
@@ -968,22 +801,9 @@ jobs:
 
 ## Monorepo CI (Turborepo)
 
+Prepend the [Shared CI header](#shared-ci-header).
+
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Build and Test
@@ -1018,22 +838,9 @@ jobs:
 
 ## Monorepo CI (Nx)
 
+Prepend the [Shared CI header](#shared-ci-header).
+
 ```yaml
-name: CI
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-permissions:
-  contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   ci:
     name: Build and Test (Affected)
@@ -1205,44 +1012,15 @@ updates:
         patterns:
           - "*"
 
-  # Uncomment and customize for your ecosystem:
-
-  # Node.js
-  # - package-ecosystem: "npm"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #   groups:
-  #     dev-dependencies:
-  #       dependency-type: "development"
-
-  # Python
-  # - package-ecosystem: "pip"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-
-  # Go
-  # - package-ecosystem: "gomod"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-
-  # Rust
-  # - package-ecosystem: "cargo"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-
-  # Docker
-  # - package-ecosystem: "docker"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-
-  # Terraform
-  # - package-ecosystem: "terraform"
-  #   directory: "/infra"
-  #   schedule:
-  #     interval: "weekly"
+  # Add a second entry for your project's ecosystem, e.g.:
+  - package-ecosystem: "npm"  # ecosystem id — see mapping below
+    directory: "/"
+    schedule:
+      interval: "weekly"
 ```
+
+**`package-ecosystem` id per project type:** `npm` (Node.js), `pip` (Python),
+`gomod` (Go), `cargo` (Rust), `docker` (Dockerfile), `terraform` (set
+`directory: "/infra"` or wherever the modules live), `maven`/`gradle` (Java),
+`nuget` (.NET), `bundler` (Ruby), `composer` (PHP). Node.js can add a
+`groups:` block (e.g. group `dependency-type: "development"`) to reduce PR noise.

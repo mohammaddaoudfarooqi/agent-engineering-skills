@@ -34,18 +34,17 @@ qualitative claim with a number or a concrete observation.
 | handles high traffic | sustained 8,400 req/sec in load testing |
 
 When exact data is unavailable, substitute a concrete observation, not another
-vague word. "The query was slow" → "The query took 4-6 seconds on the 2M-row
-table." If a figure is unknown, say so plainly and state what *is* known.
+vague word ("The query was slow" → "The query took 4-6 seconds on the 2M-row
+table"). If a figure is unknown, say so plainly. See pattern 40.
 
 ## Name Specific Referents
 
-Quantifying is one case of a broader rule: name the actual thing. This is not only
-numbers. Wherever the draft gestures at something, name it. The exact library and
-version, the specific error string, the vendor, the config key, the ticket, the
-date, the person who owns it. AI writing stays abstract precisely here ("a caching
-layer," "the relevant documentation," "industry best practices," "a recent study"),
-and that generic-but-fluent quality is one of the strongest AI signals, because
-concrete external referents are what a model rounds off and a person keeps.
+Quantifying is one case of a broader rule: name the actual thing, not only numbers.
+Wherever the draft gestures at something, name it: the exact library and version,
+the error string, the vendor, the config key, the ticket, the owner. AI writing
+stays abstract precisely here, and that generic-but-fluent quality is one of the
+strongest AI signals, because concrete referents are what a model rounds off and a
+person keeps.
 
 | Generic (AI-ish) | Named (human) |
 |------------------|---------------|
@@ -72,23 +71,18 @@ text most often elides. Make them visible.
 
 Enterprise readers need a recommendation, not a symmetric list of pros and cons.
 When evidence supports a position, take it and name the trade-off you accept.
+Symmetric hedging reads as machine-generated caution. See pattern 38.
 
 - **Weak:** "Both options have merits; the choice depends on many factors."
 - **Strong:** "Use the managed service. It costs ~20% more but removes the on-call
   burden. Self-host only if data-residency rules forbid the managed option."
 
-This mirrors Strunk & White's "put statements in positive form." Symmetric hedging
-reads as machine-generated caution. See pattern 38.
-
 ## Remove Marketing Language
 
-Replace promotional adjectives with the specific capability they gesture at.
-
-- **Before:** "Enterprise-grade, best-in-class platform."
-- **After:** "Platform supporting multi-region deployment, automated failover, and
-  role-based access control."
-
-See `word-lists.md` for the full marketing/jargon blacklist with replacements.
+Replace promotional adjectives with the specific capability they gesture at
+("enterprise-grade, best-in-class platform" → "platform supporting multi-region
+deployment, automated failover, and role-based access control"). See pattern 4 and
+`word-lists.md` for the full marketing/jargon blacklist with replacements.
 
 ## Lead With the Conclusion (BLUF)
 
@@ -105,13 +99,11 @@ decision, result, or ask in the first sentence. Put supporting detail after.
 Assume professional competence unless told otherwise. Do not define terms the
 audience already knows or restate what the reader can infer. Cut the warm-up.
 
-Two structural habits belong here because they are the same instinct at document
-scale. First, **over-determination**: stating a point, then adding a takeaway
-sentence, then a generalization about why it matters. State it once and trust the
-reader (pattern 39). Second, **manufactured closure**: resolving every risk and
-answering every open question so the piece ends tidy. Real work has unresolved
-edges. Keep the honest open items, pending benchmarks, and accepted risks instead of
-tying a bow on each one (pattern 41). Both make the text longer and less trustworthy.
+The same instinct at document scale produces two structural habits: **over-determination**
+(state, then a takeaway, then a generalization about why it matters) and
+**manufactured closure** (resolving every risk so the piece ends tidy). Both make
+text longer and less trustworthy. State each point once, and keep the honest open
+items and accepted risks. See patterns 39 and 41.
 
 ---
 

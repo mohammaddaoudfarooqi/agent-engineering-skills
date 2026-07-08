@@ -2,24 +2,6 @@
 
 CI/CD patterns, strategies, and design decisions for GitHub Actions workflows.
 
-## Table of Contents
-- [Caching Strategies](#caching-strategies)
-- [Matrix Builds](#matrix-builds)
-- [Concurrency Groups](#concurrency-groups)
-- [Job Dependencies and Parallelism](#job-dependencies-and-parallelism)
-- [Artifacts vs Caches](#artifacts-vs-caches)
-- [Reusable Workflows](#reusable-workflows)
-- [Composite Actions](#composite-actions)
-- [Monorepo Change Detection](#monorepo-change-detection)
-- [Deployment Strategies](#deployment-strategies)
-- [Release Automation](#release-automation)
-- [Scheduled Pipelines](#scheduled-pipelines)
-- [Conditional Execution](#conditional-execution)
-- [Service Containers](#service-containers)
-- [Cost Optimization](#cost-optimization)
-
----
-
 ## Caching Strategies
 
 ### Setup action caching (preferred)
@@ -215,54 +197,23 @@ Never cancel in-progress deployments or infrastructure changes. Use
 
 ## Job Dependencies and Parallelism
 
-### Sequential jobs
+`needs:` is the single lever for job ordering. Omit it and jobs run in
+parallel; add it and a job waits for its dependencies. Sequential chains,
+parallel fan-out, and fan-in all fall out of how you wire `needs:`:
 
 ```yaml
 jobs:
+  # No `needs:` → runs immediately, in parallel with other needs-less jobs
   lint:
     runs-on: ubuntu-latest
     steps: [...]
 
-  test:
-    needs: lint  # Runs after lint succeeds
-    runs-on: ubuntu-latest
-    steps: [...]
-
-  build:
-    needs: test  # Runs after test succeeds
-    runs-on: ubuntu-latest
-    steps: [...]
-```
-
-### Parallel jobs
-
-```yaml
-jobs:
-  lint:
-    runs-on: ubuntu-latest
-    steps: [...]
-
-  test:
-    runs-on: ubuntu-latest
-    steps: [...]
-
-  # lint and test run in parallel
-  # build runs after BOTH complete
-
-  build:
-    needs: [lint, test]
-    runs-on: ubuntu-latest
-    steps: [...]
-```
-
-### Fan-out / fan-in pattern
-
-```yaml
-jobs:
   setup:
     runs-on: ubuntu-latest
     steps: [...]  # Shared setup, output artifacts
 
+  # Fan-out: multiple jobs depend on the same upstream job → run in parallel
+  # once it completes
   test-unit:
     needs: setup
     runs-on: ubuntu-latest
@@ -273,16 +224,10 @@ jobs:
     runs-on: ubuntu-latest
     steps: [...]
 
-  test-e2e:
-    needs: setup
-    runs-on: ubuntu-latest
-    steps: [...]
-
-  # All tests run in parallel after setup
-  # Deploy only after ALL tests pass
-
+  # Fan-in: `needs: [a, b, ...]` waits for ALL listed jobs
+  # Sequential chain: a single-item `needs:` makes one job follow another
   deploy:
-    needs: [test-unit, test-integration, test-e2e]
+    needs: [lint, test-unit, test-integration]
     runs-on: ubuntu-latest
     steps: [...]
 ```
@@ -512,34 +457,12 @@ individual jobs within the workflow.
 
 ### dorny/paths-filter (flexible)
 
-```yaml
-jobs:
-  changes:
-    runs-on: ubuntu-latest
-    permissions:
-      pull-requests: read
-    outputs:
-      api: ${{ steps.filter.outputs.api }}
-      web: ${{ steps.filter.outputs.web }}
-    steps:
-      - uses: actions/checkout@<SHA>  # v4
-      - uses: dorny/paths-filter@<SHA>  # v3
-        id: filter
-        with:
-          filters: |
-            api:
-              - 'packages/api/**'
-              - 'packages/shared/**'
-            web:
-              - 'packages/web/**'
-              - 'packages/shared/**'
-
-  test-api:
-    needs: changes
-    if: needs.changes.outputs.api == 'true'
-    runs-on: ubuntu-latest
-    steps: [...]
-```
+A `changes` job runs `dorny/paths-filter` and exposes per-path booleans as
+outputs; downstream jobs gate on them with `if: needs.changes.outputs.api == 'true'`.
+This lets individual jobs run or skip within one workflow (unlike path
+triggers, which are all-or-nothing). Requires `permissions: pull-requests: read`
+for PRs. See the full runnable template in
+[workflow-templates.md → Monorepo CI (Path Filter)](workflow-templates.md#monorepo-ci-path-filter).
 
 ### Turborepo (graph-aware)
 
@@ -568,30 +491,12 @@ it knows `api` and `web` depend on it and rebuilds them too.
 
 ### Environment-gated deployment
 
-```yaml
-jobs:
-  deploy-staging:
-    runs-on: ubuntu-latest
-    environment:
-      name: staging
-      url: https://staging.example.com
-    steps:
-      - run: deploy --env staging
-
-  deploy-production:
-    needs: deploy-staging
-    runs-on: ubuntu-latest
-    environment:
-      name: production
-      url: https://example.com
-    steps:
-      - run: deploy --env production
-```
-
-Configure `production` environment in GitHub settings to require:
-- Manual approval (required reviewers)
-- Branch restriction (only from `main`)
-- Wait timer (optional cooldown period)
+Chain a `deploy-staging` job into a `deploy-production` job (`needs:
+deploy-staging`), each with its own `environment:` (name + url). GitHub gates
+the production job on that environment's protection rules (required reviewers,
+branch restriction, wait timer) and scopes environment secrets to it. See the
+full example with environment-specific secrets in
+[security-hardening.md → Environment Protection](security-hardening.md#environment-protection).
 
 ### Rollback pattern
 
