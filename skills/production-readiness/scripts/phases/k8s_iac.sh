@@ -2,10 +2,10 @@
 # Phase: K8s/IaC — Checkov, kube-score, Polaris, kubescape on K8s manifests.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 K8S_DIR=""
-for d in environments k8s deploy/k8s charts; do
+for d in environments k8s deploy/k8s chart charts; do
   [[ -d "${REPO_ROOT}/${d}" ]] && K8S_DIR="${REPO_ROOT}/${d}" && break
 done
 

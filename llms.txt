@@ -1,19 +1,22 @@
 # agent-engineering-skills
 
-> Engineering discipline for AI coding agents. Three skills built on the
+> Engineering discipline for AI coding agents. Six skills built on the
 > Workflow Router pattern that cover the core engineering loop:
-> build → ship → document. Tool-agnostic, installable via the skills.sh
+> spec → ship → audit → document, plus explaining what was built. Tool-agnostic, installable via the skills.sh
 > CLI on Claude Code, Cursor, Codex, Gemini, Cline, OpenCode, and more.
 
 ## Skills
 
 - [spec-driven-tdd](skills/spec-driven-tdd/SKILL.md): Disciplined spec-driven TDD with greenfield, brownfield, refactor, and bugfix workflows. Use when adding a feature, building a module, refactoring, or fixing a complex bug.
 - [github-actions](skills/github-actions/SKILL.md): Production-grade GitHub Actions workflow generation with greenfield, brownfield, and audit workflows. Use for CI/CD setup, workflow hardening, or pipeline audits.
+- [production-readiness](skills/production-readiness/SKILL.md): OSS-only production readiness audit that runs deterministic scanners and synthesizes one Markdown report with file:line findings and a Go/No-Go verdict. Use for pre-release audits and ship-readiness checks.
 - [doc-authoring](skills/doc-authoring/SKILL.md): Diataxis-classified documentation with greenfield, brownfield, and audit workflows. Use for READMEs, API references, architecture docs, developer guides, and doc audits.
+- [text-humanizer](skills/text-humanizer/SKILL.md): Rewrites AI-generated prose so it reads as human-authored while preserving technical accuracy and register. Use to humanize, de-AI, or polish docs, reports, and emails.
+- [eli5](skills/eli5/SKILL.md): Plain-language explanations of code, systems, errors, and engineering concepts, routed by concept, code-path, incident, or tradeoff. Use for ELI5 requests or explanations pitched to a beginner, new hire, manager, or non-engineer.
 
 ## Patterns
 
-- [Workflow Router Pattern](docs/workflow-router-pattern.md): The unifying scaffold. Router classifies the request into greenfield/brownfield/refactor/bugfix/audit, runs only the relevant phases, converges on shared verification.
+- [Workflow Router Pattern](docs/workflow-router-pattern.md): The unifying scaffold. Router classifies the request (by repo state, scope, task mode, or subject), runs only the relevant phases, converges on shared verification.
 
 ## Documentation
 

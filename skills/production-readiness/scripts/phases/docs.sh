@@ -2,7 +2,7 @@
 # Phase: Docs — checks presence/quality of README, RUNBOOK, ARCHITECTURE, ADRs.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 OUT="${RAW_DIR}/docs.json"
 

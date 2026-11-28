@@ -13,7 +13,7 @@ core engineering loop: spec → ship → audit → document.
 
 ## Available skills
 
-The five skills live under `skills/`:
+The six skills live under `skills/`:
 
 - **`spec-driven-tdd`** — disciplined spec-driven TDD. Use when the user
   asks to add a feature, build a module, refactor with test preservation,
@@ -31,6 +31,10 @@ The five skills live under `skills/`:
 - **`text-humanizer`** — de-AI prose rewriting. Use when the user asks to
   humanize, naturalize, or polish generated text so it does not read as
   machine-written. `doc-authoring` hands its prose-heavy output here.
+- **`eli5`** — plain-language explanations of code, systems, errors, and
+  engineering concepts. Use when the user says "ELI5", "explain simply", or
+  asks for an explanation pitched to a beginner, new hire, manager, or
+  non-engineer. Chat-text output; simplifies words, never facts.
 
 Each skill's `SKILL.md` contains a Workflow Router that classifies the
 request and runs the matching phase pipeline. Read the SKILL.md before

@@ -18,6 +18,9 @@ body:
         - spec-driven-tdd
         - github-actions
         - doc-authoring
+        - production-readiness
+        - text-humanizer
+        - eli5
         - Other / not sure
     validations:
       required: true
@@ -33,6 +36,7 @@ body:
         - Refactor
         - Bugfix
         - Audit
+        - Other (scope, task mode, or subject router; name it below)
         - Unknown
         - Not applicable
     validations:

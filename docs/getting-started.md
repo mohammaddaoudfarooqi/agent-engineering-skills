@@ -60,10 +60,10 @@ What this does:
 
 - `-g` — install globally so the skills follow you across every project
   (instead of just this tutorial folder).
-- `--all` — install all five skills, for every supported agent.
+- `--all` — install all six skills, for every supported agent.
 - `-y` — skip every confirmation prompt for a clean one-shot install.
 
-You should see something like *"Found 5 skills"* followed by a summary
+You should see something like *"Found 6 skills"* followed by a summary
 of where each skill was installed. Each agent has its own location
 (`~/.claude/skills/` for Claude Code, `~/.cursor/skills/` for Cursor,
 and so on). The CLI symlinks one canonical copy into each location.
@@ -99,8 +99,9 @@ The agent runs each phase in order, pausing at natural seams.
 (Python), the public interface (`greet`), the entry point (the
 `__main__` block), and that no test framework or CI is present.
 
-**Phase 1 — Plan.** Because there's no API to document and the project
-is tiny, it produces a minimal plan:
+**Phase 2 — Plan.** Phase 1 (Audit Existing) is skipped because there
+are no docs yet. Because there's no API to document and the project is
+tiny, it produces a minimal plan:
 
 ```
 Documentation Plan
@@ -109,12 +110,12 @@ Documentation Plan
 
 It asks for your approval. Say yes.
 
-**Phase 2 — Write.** It generates a `README.md` with a title, one-line
+**Phase 3 — Write.** It generates a `README.md` with a title, one-line
 description, install instructions, a runnable quickstart example, and
 a Usage section showing the `greet` function with both `shout=False`
 and `shout=True`. Every example is derived from the actual code.
 
-**Phase 3 — Verify.** It re-reads the generated README against the code
+**Phase 4 — Verify.** It re-reads the generated README against the code
 and reports its checks: example commands run, function signatures
 match, no fabricated content.
 

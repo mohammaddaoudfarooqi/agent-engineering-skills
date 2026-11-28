@@ -6,7 +6,8 @@
 # Requires: --include=visual --target-url=URL  (e.g. http://localhost:5173).
 # Routes can be customised via PRR_VISUAL_ROUTES (comma-separated).
 set -uo pipefail
-REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"; TARGET_URL="${3:-}"
+: "${1:?}"  # repo root: unused here, but keeps the shared phase-script signature
+RAW_DIR="${2:?}"; TARGET_URL="${3:-}"
 
 OUT="${RAW_DIR}/visual.json"
 SHOT_DIR="${RAW_DIR}/visual"

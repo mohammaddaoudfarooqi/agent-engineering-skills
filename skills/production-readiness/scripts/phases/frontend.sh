@@ -3,7 +3,7 @@
 # Requires a built SPA. Skips gracefully if no build is available.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 FRONTEND_DIR=""
 for d in apps/web web frontend client; do

@@ -48,6 +48,8 @@ skills/<skill-name>/
   SKILL.md           # YAML frontmatter + body
   references/        # supporting docs the skill links to
     *.md
+  scripts/           # optional: deterministic helpers the skill runs
+  assets/            # optional: templates the skill fills in
 ```
 
 `SKILL.md` frontmatter requires:
@@ -56,8 +58,9 @@ skills/<skill-name>/
 ---
 name: <kebab-case-name>
 description: >
-  <one to three sentences. Lead with what the skill does, end with when to
-  use it and when NOT to use it.>
+  <under 1000 characters. Lead with what the skill does, then when to use
+  it, trigger phrases, and when NOT to use it. Full structure in
+  docs/skill-format-reference.md.>
 ---
 ```
 

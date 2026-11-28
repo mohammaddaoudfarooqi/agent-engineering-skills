@@ -2,7 +2,7 @@
 # Phase: Containers — Trivy fs (CVE+secret+misconfig) + Hadolint per Dockerfile + Dockle (image when available).
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 if command -v trivy >/dev/null 2>&1; then
   # Repeated --skip-dirs flags work across all Trivy versions; CSV form is recent only.

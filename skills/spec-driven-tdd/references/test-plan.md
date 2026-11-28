@@ -8,7 +8,7 @@
 - [Property-Based Testing](#property-based-testing)
 - [Traceability Matrix Format](#traceability-matrix-format)
 - [Test Execution Strategy](#test-execution-strategy)
-- [Test Categories and When to Use Each](#test-categories)
+- [Test Tiers](#test-tiers)
 
 ---
 
