@@ -2,7 +2,7 @@
 # Phase: Secrets — TruffleHog (verified) + Gitleaks + detect-secrets baseline diff.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 if command -v trufflehog >/dev/null 2>&1; then
   trufflehog git "file://${REPO_ROOT}" --only-verified --json 2>/dev/null \

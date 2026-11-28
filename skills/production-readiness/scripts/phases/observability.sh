@@ -3,7 +3,7 @@
 # Pure grep-based; emits a normalized JSON list to .production-readiness/raw/observability.json.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 OUT="${RAW_DIR}/observability.json"
 

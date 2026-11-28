@@ -23,10 +23,13 @@ classifies your request, then runs only the phases that workflow needs.
 | [`production-readiness`](skills/production-readiness/) | Runs an OSS-only readiness audit (Trivy, Semgrep, TruffleHog, OSV-Scanner, Checkov, and more), then synthesizes the results into one Markdown report with file:line findings and a Go/No-Go verdict. Detection is deterministic; the agent only triages and synthesizes. | Deciding whether a codebase is safe to ship, running a pre-release audit, or scanning for security, observability, and reliability gaps before going live. |
 | [`doc-authoring`](skills/doc-authoring/) | Generates accurate, maintainable documentation classified by [Diataxis](https://diataxis.fr) type (tutorial, how-to, reference, explanation). Handles greenfield, brownfield, audits, and identifying what documentation is missing. | Generating a README for a fresh repo, refreshing stale documentation, restructuring scattered docs into a Diataxis layout, or auditing what documentation a project is missing. |
 | [`text-humanizer`](skills/text-humanizer/) | Rewrites AI-generated prose so it reads as human-authored: cuts marketing language, uniform cadence, over-explaining, and false balance, while preserving technical accuracy and matching the document's register. | Polishing generated documentation, a README, a design doc, or a status report before it ships, or de-AI-ing any prose that must not read as machine-written. |
+| [`eli5`](skills/eli5/) | Explains code, systems, errors, and engineering concepts in plain chat text pitched to a named audience. Leads with a one-sentence answer, uses at most one analogy and says where it breaks, cites `file:line` for code, and keeps every simplification true at the next level of detail. | Onboarding onto an unfamiliar repo or PR, explaining an incident to a manager, or understanding a concept, error, or trade-off without wading through jargon. |
 
-The five skills compose. Spec the feature, ship it through CI, audit it for
+The skills compose. Spec the feature, ship it through CI, audit it for
 production, then document it — and `doc-authoring` hands its prose-heavy
 output to `text-humanizer` so what ships reads as if a person wrote it.
+`eli5` sits alongside the loop: use it whenever someone needs to understand
+what the code, the CI run, or the audit finding actually means.
 
 ---
 
@@ -44,19 +47,19 @@ and project.
   Existing codebase + has tests → Brownfield (with tests)
   Phases: Explore → Clarify → Specify (delta) → Test Plan → TDD → Verify
 
-[Phase 1 — Explore]
+[Phase 0 — Explore]
   Reading src/api/handlers/, src/middleware/, tests/...
   Existing rate-limiting? None found.
   Test framework: pytest, ~120 tests, 78% coverage on src/api/.
 
-[Phase 2 — Clarify] 3 questions:
+[Phase 1 — Clarify] 3 questions:
   1. Per-IP, per-user, or per-API-key limits?
   2. In-memory or Redis-backed (multi-instance)?
   3. Reject with 429 + Retry-After, or queue?
 
 > per-API-key, redis, 429 + Retry-After
 
-[Phase 3 — Specify (delta)]
+[Phase 2 — Specify (delta)]
   REQ-01: WHEN a request arrives THE SYSTEM SHALL identify caller via API key.
   REQ-02: WHILE caller exceeds N req/min THE SYSTEM SHALL respond 429.
   ... (4 more)
@@ -82,7 +85,7 @@ phase boundary.
 npx skills add mohammaddaoudfarooqi/agent-engineering-skills -g --all -y
 ```
 
-This installs all five skills globally for every supported agent —
+This installs all six skills globally for every supported agent —
 Claude Code, Cursor, Codex, Copilot, OpenCode, Cline, Gemini CLI,
 Windsurf, and 50+ more. Skills only activate when you launch the agent
 that reads them; nothing runs in the background.
@@ -177,11 +180,12 @@ Request + Repo state
 ```
 
 *Each skill picks the subset of workflows that fits its domain.*
-`spec-driven-tdd` uses Greenfield, Brownfield (×2), Refactor, and Bugfix.
+`spec-driven-tdd` uses Greenfield, Brownfield (×2), Refactor (×2), and Bugfix.
 `github-actions` and `doc-authoring` use Greenfield, Brownfield, and
 Audit. `production-readiness` routes by audit scope (full, scoped, deep,
-cached), and `text-humanizer` routes by task mode (rewrite, edit-in-place,
-author, detect). The router collapses
+cached), `text-humanizer` routes by task mode (rewrite, edit-in-place,
+author, detect), and `eli5` routes by subject (concept, code-path,
+incident, tradeoff). The router collapses
 what would otherwise be several narrow skills into one with a single
 discoverable entry point. All workflows converge on a shared verification
 phase.

@@ -6,6 +6,57 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Added
+
+- **`eli5` skill** — explains code, systems, errors, and engineering
+  concepts in plain chat text for a named audience (smart outsider by
+  default; kid, non-engineer, new hire, or manager on request). Routes by
+  subject (concept, code-path, incident, tradeoff) through
+  Classify → Ground → Distill → Build → Verify → Check. Leads with a
+  one-sentence answer, allows at most one analogy with its break point
+  stated, cites `file:line` for code, and requires every simplification
+  to stay true at the next level of detail. References cover audiences,
+  analogies, story shapes, anti-patterns, and worked examples.
+- CI validator now fails a skill whose `description` exceeds Claude Code's
+  1536-character cap.
+- Bug-report template lists all six skills and a router option for skills
+  that route by scope, task mode, or subject.
+
+### Fixed
+
+- `production-readiness`: a scoped run (`--only`/`--skip`) no longer
+  reports stale findings from earlier runs' phases; `scan.sh` clears
+  `raw/*.json` before dispatching.
+- `production-readiness`: `scan.sh` no longer crashes with "unbound
+  variable" on bash 3.2 when no phase is selected.
+- `production-readiness`: `k8s_iac` and stack detection now agree on
+  manifest directories (`chart/` and `deploy/k8s` were each seen by only
+  one of them).
+- `production-readiness`: phase scripts exit if `cd` into the repo fails
+  instead of scanning the caller's directory; dropped a suggestion to chain
+  an internal-only deployment skill.
+- `llms.txt` listed three skills and the old loop; it now lists all six.
+- Broken table-of-contents anchor in `spec-driven-tdd/references/test-plan.md`.
+- `docs/skill-format-reference.md`: description length target, validator
+  rules, and link-check scope now match what CI actually does.
+- `CONTRIBUTING.md`: description guidance and skill layout match the format
+  reference.
+- CHANGELOG compare links for 0.3.0 and 0.3.1; duplicated word in 0.2.0.
+- `GEMINI.md` gains the "Updating documentation" rule the other agent
+  context files have.
+- `dist/` (local packaging output) is gitignored.
+- Workflow counts in `docs/workflow-router-pattern.md` and
+  `docs/skill-format-reference.md` match each skill's router
+  (spec-driven-tdd 6, doc-authoring 7, github-actions 7).
+- Phase numbers in the README and getting-started walkthroughs match the
+  skills (`Explore` and `Analyze` are Phase 0).
+- `docs/skill-format-reference.md` structure rules now describe what the
+  skills actually do: phase numbering may start at 0 or 1, script-driven
+  skills may use `### Step N` headings, and the shared verification phase
+  need not be last.
+- Link check now validates `#heading` anchors (`--include-fragments`).
+- `production-readiness/scripts/phases/visual.sh`: shellcheck-clean.
+
 ## [0.3.1] - 2026-07-08
 
 ### Changed
@@ -62,7 +113,7 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 alongside the existing coverage axis. New required artifacts and gates
 catch the "passes every test, fails on first real request" failure mode
 on multi-component systems. Driven by a real-world bug report from a
-greenfield greenfield agent-system buildout.
+greenfield agent-system buildout.
 
 #### SKILL.md
 
@@ -118,6 +169,8 @@ greenfield greenfield agent-system buildout.
 - `docs/workflow-router-pattern.md` describing the unifying pattern.
 - Apache-2.0 license, NOTICE, README, CONTRIBUTING.
 
-[Unreleased]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.3.1
+[0.3.0]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.3.0
 [0.2.0]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.2.0
 [0.1.0]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.1.0

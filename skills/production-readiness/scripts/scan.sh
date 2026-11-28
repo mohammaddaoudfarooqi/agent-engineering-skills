@@ -145,8 +145,9 @@ run_phase() {
   echo "[done]  ${phase} (rc=${rc})"
 }
 
-# Purge stale .status files from a prior narrower run.
-rm -f "${RAW_DIR}"/*.status 2>/dev/null || true
+# Purge results from a prior run so a scoped (--only/--skip) or re-gated run
+# never reports another phase's stale findings under the current HEAD.
+rm -f "${RAW_DIR}"/*.status "${RAW_DIR}"/*.json 2>/dev/null || true
 
 PIDS=()
 for phase in "${ALL_PHASES[@]}"; do
@@ -164,7 +165,8 @@ for phase in "${OPTIONAL_PHASES[@]}"; do
   fi
 done
 
-for pid in "${PIDS[@]}"; do wait "${pid}" || true; done
+# ${arr[@]+...} guard: bash < 4.4 treats an empty array as unbound under set -u.
+for pid in ${PIDS[@]+"${PIDS[@]}"}; do wait "${pid}" || true; done
 
 # Collect per-phase status (avoids interleaved appends to errors.log).
 FAILED_PHASES=()

@@ -2,7 +2,7 @@
 # Phase (opt-in): DAST — OWASP ZAP baseline scan against TARGET_URL.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"; TARGET_URL="${3:-}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 skip_with() {
   printf '{"skipped":%s}\n' "$(printf '%s' "$1" | (command -v jq >/dev/null 2>&1 && jq -Rs .) || printf '"%s"' "$1")" \

@@ -27,7 +27,7 @@ SKILL.md phases. A skill with no reference documents MAY ship an empty
 ---
 name: <kebab-case-name>
 description: >
-  <body of description, 100-400 words>
+  <body of description, under 1000 characters>
 ---
 
 # <Title Case Skill Name>
@@ -84,8 +84,8 @@ Order content as follows:
    applies.
 6. **Do NOT use** — sentence beginning "Do NOT use..." listing exclusions.
 
-The combined description SHOULD be between 600 and 1500 characters.
-Skills in this repository target ~1400 characters to stay under
+The combined description SHOULD stay under 1000 characters.
+Skills in this repository target that to stay well under
 **Claude Code's 1536-character per-skill cap**
 (`skillListingMaxDescChars` in Claude Code `settings.json`). Beyond
 the cap, Claude Code shortens descriptions automatically — usually by
@@ -120,8 +120,11 @@ body.
 
 ### Phase sections
 
-One `## Phase N: <Name>` heading per phase. Phase numbering starts at
-0. Each phase SHOULD include:
+One `## Phase N: <Name>` heading per phase. Start at 0 when the first
+phase is an optional discovery step that only some workflows run (Explore,
+Analyze, Discover); otherwise start at 1. Skills that drive deterministic
+scripts MAY instead use a `## Workflow` section with `### Step N — <Name>`
+headings (see `production-readiness`). Each phase SHOULD include:
 
 - What the phase produces.
 - Inputs required from prior phases.
@@ -130,14 +133,18 @@ One `## Phase N: <Name>` heading per phase. Phase numbering starts at
 
 ### Convergent phases
 
-All workflows MUST converge on a final verification phase named
-`Verify`. The verification phase MUST include a checklist that runs
-regardless of workflow.
+All workflows MUST converge on a shared verification phase (named
+`Verify` or `Verification`) with a checklist that runs regardless of
+workflow. A short phase may follow it when every workflow runs it too
+(for example `eli5`'s Check). Audit-only skills whose output is a report
+MAY make report synthesis the converging step, provided it re-checks
+findings against the current tree.
 
 ### Reference Files section
 
-A `## Reference Files` heading at the end of the body listing each file
-under `references/` with a one-line description and a relative link.
+A section at the end of the body (normally `## Reference Files`) listing
+each file under `references/` with a one-line description and a relative
+link.
 
 ## File size
 
@@ -147,7 +154,7 @@ under `references/` with a one-line description and a relative link.
 | SKILL.md hard limit | 100,000 characters | Claude Code web fetch truncation |
 | Total skill (SKILL.md + references) | No enforced limit | Skills.sh CLI installs full directory |
 
-The CI validator does not enforce size limits in v0.1. Authors SHOULD
+The CI validator enforces only the description hard cap (see below). Authors SHOULD
 keep SKILL.md under 50,000 characters and split overflow into
 `references/` files.
 
@@ -159,14 +166,16 @@ The `validate-skills` workflow at
 | Rule | Failure mode |
 | --- | --- |
 | `skills/<dir>/SKILL.md` exists | Missing file |
-| YAML frontmatter parseable, fenced by `---` | Missing or malformed frontmatter |
+| Frontmatter fenced by `---` at the top of the file (regex check, not a YAML parse) | Missing frontmatter |
 | `name` field present | Missing frontmatter field |
 | `description` field present | Missing frontmatter field |
 | `name` field equals directory name | Name/directory mismatch |
 | Body contains the literal string `## Workflow Router` | Missing required section |
+| `description` is at most 1536 characters | Description over Claude Code's cap |
 
 A markdown link checker (lychee) runs as a second job and fails on dead
-links in any `*.md` file in the repo.
+links in the root `*.md` files, `docs/**/*.md`, and each `skills/*/SKILL.md`.
+It does not check `references/` files or heading anchors.
 
 ## Naming
 
@@ -215,15 +224,17 @@ file additions are patch changes.
 
 ## Examples
 
-The five skills in this repository conform to this specification:
+The six skills in this repository conform to this specification:
 
-- [`skills/spec-driven-tdd/`](../skills/spec-driven-tdd/) — five
-  workflows, Clarify-Specify-Test Plan-TDD-Verify pipeline.
-- [`skills/github-actions/`](../skills/github-actions/) — three
+- [`skills/spec-driven-tdd/`](../skills/spec-driven-tdd/) — six
+  workflows, Explore-Clarify-Specify-Test Plan-TDD-Verify pipeline.
+- [`skills/github-actions/`](../skills/github-actions/) — seven
   workflows, Discover-Plan-Write-Verify pipeline.
 - [`skills/production-readiness/`](../skills/production-readiness/) —
   Audit-only, routes by scope, Detect-Bootstrap-Scan-Synthesize pipeline.
-- [`skills/doc-authoring/`](../skills/doc-authoring/) — six workflow
-  variants, Analyze-Plan-Write-Verify pipeline.
+- [`skills/doc-authoring/`](../skills/doc-authoring/) — seven
+  workflows, Analyze-Plan-Write-Verify pipeline.
 - [`skills/text-humanizer/`](../skills/text-humanizer/) — four task
   modes, Classify-Detect-Rewrite-Audit-Verify pipeline.
+- [`skills/eli5/`](../skills/eli5/) — four subject flows,
+  Classify-Ground-Distill-Build-Verify-Check pipeline.

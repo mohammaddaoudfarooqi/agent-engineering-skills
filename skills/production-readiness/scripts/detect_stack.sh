@@ -37,7 +37,7 @@ cat > "${OUT_DIR}/stack.json" <<JSON
     "compose": $([[ -n "$(find_first 'docker-compose*.yml')$(find_first 'docker-compose*.yaml')" ]] && echo true || echo false)
   },
   "k8s": {
-    "manifests_dir": "$([[ -d "${REPO_ROOT}/environments" ]] && echo environments || ([[ -d "${REPO_ROOT}/k8s" ]] && echo k8s || echo ""))",
+    "manifests_dir": "$(for d in environments k8s deploy/k8s; do [[ -d "${REPO_ROOT}/${d}" ]] && echo "${d}" && break; done)",
     "helm_chart": $([[ -d "${REPO_ROOT}/chart" || -d "${REPO_ROOT}/charts" ]] && echo true || echo false)
   },
   "iac": {

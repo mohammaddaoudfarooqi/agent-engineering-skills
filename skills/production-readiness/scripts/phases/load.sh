@@ -4,7 +4,7 @@
 # can parse it via the load.summary prefix.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 if ! command -v k6 >/dev/null 2>&1; then
   echo "[]" > "${RAW_DIR}/load.k6.json"

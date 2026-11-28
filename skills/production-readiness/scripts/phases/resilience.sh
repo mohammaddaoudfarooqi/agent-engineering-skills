@@ -3,7 +3,7 @@
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 if command -v semgrep >/dev/null 2>&1; then
   semgrep scan \

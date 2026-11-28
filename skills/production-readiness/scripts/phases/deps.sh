@@ -2,7 +2,7 @@
 # Phase: Dependencies — OSV-Scanner across full repo + per-stack audits.
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 if command -v osv-scanner >/dev/null 2>&1; then
   osv-scanner scan source --recursive --format json "${REPO_ROOT}" \

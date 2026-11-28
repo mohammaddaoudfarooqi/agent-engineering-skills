@@ -2,7 +2,7 @@
 # Phase: SAST — Semgrep CE (TS/React/Python/OWASP), Bandit (Python), Ruff (Python).
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 if command -v semgrep >/dev/null 2>&1; then
   semgrep scan \

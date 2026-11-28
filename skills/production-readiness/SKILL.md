@@ -143,7 +143,7 @@ Run `scripts/render_report.py`. It:
 After the report is written, output to the user:
 1. The **verdict** (GO / NO-GO / GO WITH RISKS) and the top 3 blocking issues.
 2. The full report path.
-3. Suggested next skills to chain: `security-review` for the diff, `github-actions` to wire CI gates, `doc-authoring` for missing runbooks, `kanopy-drone-deployer` to fix `environments/*.yaml`.
+3. Suggested next skills to chain: `security-review` for the diff, `github-actions` to wire CI gates, `doc-authoring` for missing runbooks.
 
 ## Rules
 

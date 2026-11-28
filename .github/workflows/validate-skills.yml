@@ -71,6 +71,19 @@ jobs:
                           f"does not match directory '{dir_name}'"
                       )
 
+              # Description = value of `description:` up to the next top-level key,
+              # with folded-scalar markers and whitespace collapsed.
+              desc_match = re.search(
+                  r"(?ms)^description:\s*[>|]?-?\s*(.*?)(?=^[A-Za-z_][A-Za-z0-9_-]*:|\Z)", fm
+              )
+              if desc_match:
+                  desc = " ".join(desc_match.group(1).split()).strip("'\"")
+                  if len(desc) > 1536:
+                      errors.append(
+                          f"{skill_md}: description is {len(desc)} chars "
+                          f"(Claude Code cap is 1536)"
+                      )
+
               if "## Workflow Router" not in text:
                   errors.append(
                       f"{skill_md}: body missing required '## Workflow Router' section"
@@ -106,6 +119,7 @@ jobs:
           # statically-hosted docs.
           args: >-
             --no-progress
+            --include-fragments
             --max-concurrency 4
             --max-retries 3
             --retry-wait-time 2

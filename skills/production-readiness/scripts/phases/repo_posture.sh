@@ -2,7 +2,7 @@
 # Phase: Repo posture — OpenSSF Scorecard (requires a github.com remote).
 set -uo pipefail
 REPO_ROOT="${1:?}"; RAW_DIR="${2:?}"
-cd "${REPO_ROOT}"
+cd "${REPO_ROOT}" || exit 1
 
 REMOTE="$(git config --get remote.origin.url 2>/dev/null || true)"
 if [[ -z "${REMOTE}" ]] || ! command -v scorecard >/dev/null 2>&1; then
