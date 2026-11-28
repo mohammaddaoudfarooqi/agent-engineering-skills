@@ -6,6 +6,8 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-29
+
 ### Added
 
 - **`eli5` skill** — explains code, systems, errors, and engineering
@@ -169,7 +171,8 @@ greenfield agent-system buildout.
 - `docs/workflow-router-pattern.md` describing the unifying pattern.
 - Apache-2.0 license, NOTICE, README, CONTRIBUTING.
 
-[Unreleased]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.4.0
 [0.3.1]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.3.1
 [0.3.0]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.3.0
 [0.2.0]: https://github.com/mohammaddaoudfarooqi/agent-engineering-skills/releases/tag/v0.2.0
